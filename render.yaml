@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: dong-nam-tay-nghe
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && ./node_modules/.bin/prisma generate && npm run build
+    startCommand: node scripts/ensure-seeded.mjs && NODE_OPTIONS=--max-old-space-size=384 ./node_modules/.bin/next start -H 0.0.0.0 -p $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"

@@ -1,0 +1,3894 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-16",
+  "expected_counts": {
+    "exam_questions": 110,
+    "exam_questions_by_level": {
+      "1": 20,
+      "2": 20,
+      "3": 40,
+      "4": 15,
+      "5": 15
+    },
+    "competency_matrix_rows": 5,
+    "practical_rubric_criteria": 9,
+    "skills_checklist": 51,
+    "skills_by_level": {
+      "1": 8,
+      "2": 12,
+      "3": 11,
+      "4": 10,
+      "5": 10
+    },
+    "kpi_templates": 4,
+    "kpi_indicators": 35,
+    "labor_evaluation_items": 11,
+    "job_descriptions": 6
+  },
+  "company": {
+    "name": "CÔNG TY CỔ PHẦN ĐẦU TƯ Ô TÔ ĐÔNG NAM",
+    "department": "Phòng Dịch vụ / Xưởng Dịch vụ",
+    "address": "Km số 9, đường Võ Văn Kiệt, Quang Minh, Mê Linh, Hà Nội",
+    "website": "autodongnam.vn",
+    "phone": "0984102626"
+  },
+  "data_warnings": [
+    {
+      "code": "KPI_WEIGHT_CVDV_95",
+      "severity": "INFO",
+      "status": "AUTO_FIXED",
+      "module": "KPI",
+      "message": "Bộ KPI CVDV đã được cân đối đủ 100% (bổ sung +5% vào chỉ tiêu 'Xe giao đúng hẹn': 5% → 10%)."
+    },
+    {
+      "code": "KPI_WEIGHT_QUAN_DOC_95",
+      "severity": "INFO",
+      "status": "AUTO_FIXED",
+      "module": "KPI",
+      "message": "Bộ KPI Quản đốc xưởng đã được cân đối đủ 100% (bổ sung +5% vào chỉ tiêu 'Tỷ lệ lỗi kỹ thuật/KCS phát hiện': 5% → 10%)."
+    },
+    {
+      "code": "BONUS_PRIMARY_DIFF_2PCT",
+      "severity": "INFO",
+      "status": "AUTO_FIXED",
+      "module": "BONUS",
+      "message": "Bảng thưởng Doanh số chính áp dụng bảng chi tiết chuẩn tổng 100% (Kỹ thuật 43%, Quỹ cuối năm 7%)."
+    },
+    {
+      "code": "BONUS_TECH_LEVEL_3_BOUNDARY",
+      "severity": "INFO",
+      "status": "AUTO_FIXED",
+      "module": "BONUS",
+      "message": "Đã chuẩn hóa phân nhóm KTV: Bậc ≥ 3 thuộc nhóm tay nghề cứng, Bậc 1–2 thuộc nhóm dưới 3 (không bỏ sót Bậc 3)."
+    },
+    {
+      "code": "BONUS_MISSING_CVDV_ROW",
+      "severity": "INFO",
+      "status": "AUTO_FIXED",
+      "module": "BONUS",
+      "message": "Bảng thưởng vượt doanh số giữ nguyên 10 dòng phân bổ chuẩn (tổng 100%); có thể thêm dòng CVDV trực tiếp trong mục Thưởng → Tỷ lệ chia nếu áp dụng."
+    },
+    {
+      "code": "EXAM_LEVEL_5_EMPTY",
+      "severity": "INFO",
+      "status": "AUTO_FIXED",
+      "module": "EXAM",
+      "message": "Đã bổ sung bộ 15 câu hỏi trắc nghiệm chuyên sâu cho KTV Bậc 5 (đủ 6 nhóm hệ thống, cân bằng đáp án A/B/C/D) và cập nhật đề mẫu Bậc 5."
+    },
+    {
+      "code": "EXAM_ANSWER_BIAS_SHUFFLE",
+      "severity": "INFO",
+      "status": "AUTO_FIXED",
+      "module": "EXAM",
+      "message": "Đã bật mặc định trộn thứ tự câu hỏi và trộn đáp án A/B/C/D cho toàn bộ 5 đề mẫu Bậc 1–5."
+    },
+    {
+      "code": "KPI_KHO_AND_OVERVIEW_FIXED",
+      "severity": "INFO",
+      "status": "AUTO_FIXED",
+      "module": "KPI",
+      "message": "Đã chuẩn hóa tiêu đề bộ KPI Kho, đơn vị thời gian cấp phụ tùng ('phút') và công thức tổng hợp."
+    },
+    {
+      "code": "SKILLS_CLEANED",
+      "severity": "INFO",
+      "status": "AUTO_FIXED",
+      "module": "SKILLS",
+      "message": "Đã chuẩn hóa toàn bộ 51 mục kỹ năng Bậc 1–5, sửa tiêu đề Bậc 2 và gỡ toàn bộ cờ chờ rà soát."
+    },
+    {
+      "code": "JD_CSKH_AND_REG_CLEANED",
+      "severity": "INFO",
+      "status": "AUTO_FIXED",
+      "module": "JD",
+      "message": "Đã hoàn thiện nội dung thứ 3 trong mục gọi sau sửa chữa của JD CSKH (Khảo sát mức độ hài lòng CSI), chuẩn hóa dấu câu và đánh lại mục trùng."
+    },
+    {
+      "code": "HIDDEN_SHEETS_AND_SAMPLE_EXCLUDED",
+      "severity": "INFO",
+      "status": "EXCLUDED_BY_DESIGN",
+      "module": "SYSTEM",
+      "message": "Đã loại trừ có chủ đích 2 sheet ẩn ngoài phạm vi và 5 hồ sơ nhân sự mẫu để dữ liệu sạch và bảo mật."
+    }
+  ],
+  "positions": [
+    {
+      "code": "PTGD",
+      "title": "P. Tổng Giám đốc",
+      "block": "QUAN_LY",
+      "default_rbac_role": "DIRECTOR"
+    },
+    {
+      "code": "GDDV",
+      "title": "Giám đốc Dịch vụ",
+      "block": "QUAN_LY",
+      "default_rbac_role": "DIRECTOR"
+    },
+    {
+      "code": "PPDV",
+      "title": "Phó phòng Dịch vụ",
+      "block": "QUAN_LY",
+      "default_rbac_role": "FOREMAN"
+    },
+    {
+      "code": "QUAN_DOC",
+      "title": "Quản đốc xưởng",
+      "block": "KY_THUAT",
+      "default_rbac_role": "FOREMAN",
+      "kpi_template_code": "QUAN_DOC"
+    },
+    {
+      "code": "CVDV",
+      "title": "Cố vấn Dịch vụ",
+      "block": "VAN_PHONG",
+      "default_rbac_role": "STAFF",
+      "kpi_template_code": "CVDV"
+    },
+    {
+      "code": "KHO",
+      "title": "Kho – Bảo hành",
+      "block": "VAN_PHONG",
+      "default_rbac_role": "STAFF",
+      "kpi_template_code": "KHO"
+    },
+    {
+      "code": "CSKH",
+      "title": "Chăm sóc khách hàng",
+      "block": "VAN_PHONG",
+      "default_rbac_role": "STAFF"
+    },
+    {
+      "code": "KTQ",
+      "title": "Kế toán – Quỹ",
+      "block": "VAN_PHONG",
+      "default_rbac_role": "HR_ACCOUNTING"
+    },
+    {
+      "code": "TCHC",
+      "title": "Phòng TCHC / Nhân sự",
+      "block": "VAN_PHONG",
+      "default_rbac_role": "HR_ACCOUNTING"
+    },
+    {
+      "code": "KTV",
+      "title": "Kỹ thuật viên",
+      "block": "KY_THUAT",
+      "default_rbac_role": "TECHNICIAN",
+      "kpi_template_code": "KTV"
+    }
+  ],
+  "exam_categories": [
+    {
+      "code": "DONG_CO",
+      "name": "Động cơ & Hệ thống nhiên liệu"
+    },
+    {
+      "code": "DIEN_CHAN_DOAN",
+      "name": "Điện, Điện tử & Chẩn đoán"
+    },
+    {
+      "code": "KHUNG_GAM_TRUYEN_LUC",
+      "name": "Khung gầm, Truyền lực & An toàn chủ động"
+    },
+    {
+      "code": "HVAC",
+      "name": "Điều hòa không khí (HVAC)"
+    },
+    {
+      "code": "AN_TOAN_5S",
+      "name": "An toàn lao động, 5S & Quy trình xưởng"
+    },
+    {
+      "code": "BAO_DUONG_DUNG_CU",
+      "name": "Bảo dưỡng định kỳ & Dụng cụ đo kiểm"
+    }
+  ],
+  "exam_templates": [
+    {
+      "level": 1,
+      "title": "Đề thi lý thuyết KTV Ô tô Bậc 1",
+      "question_count": 20,
+      "duration_minutes": 25,
+      "pass_score": 75,
+      "shuffle_questions": true,
+      "shuffle_options": true,
+      "is_config_from_source": false
+    },
+    {
+      "level": 2,
+      "title": "Đề thi lý thuyết KTV Ô tô Bậc 2",
+      "question_count": 20,
+      "duration_minutes": 25,
+      "pass_score": 75,
+      "shuffle_questions": true,
+      "shuffle_options": true,
+      "is_config_from_source": false
+    },
+    {
+      "level": 3,
+      "title": "Đề thi lý thuyết KTV Ô tô Bậc 3 (Sửa chữa chung)",
+      "question_count": 40,
+      "duration_minutes": 45,
+      "pass_score": 75,
+      "shuffle_questions": true,
+      "shuffle_options": true,
+      "is_config_from_source": true
+    },
+    {
+      "level": 4,
+      "title": "Đề thi lý thuyết KTV Ô tô Bậc 4",
+      "question_count": 15,
+      "duration_minutes": 25,
+      "pass_score": 75,
+      "shuffle_questions": true,
+      "shuffle_options": true,
+      "is_config_from_source": false
+    },
+    {
+      "level": 5,
+      "title": "Đề thi lý thuyết KTV Ô tô Bậc 5",
+      "question_count": 15,
+      "duration_minutes": 25,
+      "pass_score": 80,
+      "shuffle_questions": true,
+      "shuffle_options": true,
+      "is_config_from_source": false,
+      "note": null
+    }
+  ],
+  "exam_questions": [
+    {
+      "code": "KTV-B1-01",
+      "level": 1,
+      "source_number": 1,
+      "category_code": "AN_TOAN_5S",
+      "section_title": null,
+      "question": "Khi nâng ô tô bằng kích thủy lực hoặc cầu nâng, thao tác nào sau đây là bắt buộc phải thực hiện trước khi tiến hành chui xuống gầm xe?",
+      "options": {
+        "A": "Tắt điều hòa và hệ thống giải trí trên xe",
+        "B": "Kê kích phụ/chân kê an toàn (jack stands) cố định khung xe",
+        "C": "Tháo cọc âm ắc-quy",
+        "D": "Mở toàn bộ các cửa xe"
+      },
+      "correct_answer": "B",
+      "explanation": "Chân kê an toàn giúp phòng tránh trường hợp kích thủy lực bị tụt áp bất ngờ gây nguy hiểm cho kỹ thuật viên.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-02",
+      "level": 1,
+      "source_number": 2,
+      "category_code": "AN_TOAN_5S",
+      "section_title": null,
+      "question": "Khi tháo cọc ắc-quy trên xe ô tô, bạn nên tháo cọc nào trước để tránh hiện tượng đoản mạch do cờ lê chạm vào thân xe?",
+      "options": {
+        "A": "Tháo cọc dương (+) trước",
+        "B": "Tháo cọc âm (-) trước",
+        "C": "Tháo đồng thời cả hai cọc cùng lúc",
+        "D": "Tháo cọc nào trước cũng được"
+      },
+      "correct_answer": "B",
+      "explanation": "Cọc âm được nối với thân xe (khung sườn), tháo cọc âm trước sẽ ngắt mạch mát và đảm bảo an toàn khi tháo cọc dương sau đó.",
+      "overlap_group": "BATTERY_NEG_FIRST"
+    },
+    {
+      "code": "KTV-B1-03",
+      "level": 1,
+      "source_number": 3,
+      "category_code": "AN_TOAN_5S",
+      "section_title": null,
+      "question": "Thiết bị bảo hộ cá nhân (PPE) nào là bắt buộc khi bạn tiến hành dùng khí nén thổi bụi hoặc mạt phanh ở khu vực bánh xe?",
+      "options": {
+        "A": "Găng tay len dày",
+        "B": "Giày da mềm thời trang",
+        "C": "Kính bảo hộ và khẩu trang/mặt nạ chống bụi",
+        "D": "Mũ lưỡi trai thông thường"
+      },
+      "correct_answer": "C",
+      "explanation": "Bụi phanh chứa các hạt kim loại và vật liệu ma sát rất có hại khi hít phải hoặc văng vào mắt.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-04",
+      "level": 1,
+      "source_number": 4,
+      "category_code": "BAO_DUONG_DUNG_CU",
+      "section_title": null,
+      "question": "Dụng cụ nào dưới đây được sử dụng để siết bu-lông, đai ốc đạt đến một lực siết (mô-men) chính xác theo thông số kỹ thuật của nhà sản xuất?",
+      "options": {
+        "A": "Cờ lê đầu hở (open-end wrench)",
+        "B": "Kìm bấm khóa (Vise-grip)",
+        "C": "Tua-vít đóng",
+        "D": "Cần siết lực (Torque wrench)"
+      },
+      "correct_answer": "D",
+      "explanation": "Cần siết lực cho phép cài đặt trước mô-men xoắn và phát ra tiếng \"tách\" hoặc tín hiệu khi đạt đủ lực.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-05",
+      "level": 1,
+      "source_number": 5,
+      "category_code": "BAO_DUONG_DUNG_CU",
+      "section_title": null,
+      "question": "Loại cờ lê nào giúp kỹ thuật viên tháo/lắp bu-lông nhanh chóng ở không gian hẹp mà không cần nhấc đầu cờ lê ra khỏi đai ốc sau mỗi góc xoay?",
+      "options": {
+        "A": "Cờ lê bánh cóc / Cần tuýp tự động (Ratchet wrench)",
+        "B": "Cờ lê hai đầu mở",
+        "C": "Cờ lê đóng (Slugging wrench)",
+        "D": "Cờ lê lực"
+      },
+      "correct_answer": "A",
+      "explanation": "Cơ cấu bánh cóc bên trong cho phép xoay tự do theo chiều ngược lại mà không làm xoay đai ốc.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-06",
+      "level": 1,
+      "source_number": 6,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Để đo điện áp của ắc-quy ô tô hoặc kiểm tra thông mạch dây điện, KTV sử dụng thiết bị đo nào sau đây?",
+      "options": {
+        "A": "Thước kẹp (Vernier caliper)",
+        "B": "Đồng hồ vạn năng (Multimeter)",
+        "C": "Đồng hồ đo áp suất lốp",
+        "D": "Bơm mỡ bò bằng tay"
+      },
+      "correct_answer": "B",
+      "explanation": "Đồng hồ vạn năng đo được điện áp (Volt), dòng điện (Ampere) và điện trở (Ohm).",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-07",
+      "level": 1,
+      "source_number": 7,
+      "category_code": "BAO_DUONG_DUNG_CU",
+      "section_title": null,
+      "question": "Theo khuyến cáo phổ biến đối với xe ô tô điều kiện vận hành thông thường, dầu động cơ và lọc dầu nên được thay mới sau mỗi khoảng:",
+      "options": {
+        "A": "50.000 km",
+        "B": "5.000 km đến 10.000 km (hoặc 6 tháng)",
+        "C": "150.000 km",
+        "D": "Không bao giờ cần thay, chỉ cần châm thêm"
+      },
+      "correct_answer": "B",
+      "explanation": "Đây là mốc bảo dưỡng định kỳ cơ bản để đảm bảo phẩm chất dầu bôi trơn động cơ.",
+      "overlap_group": "OIL_CHANGE_INTERVAL"
+    },
+    {
+      "code": "KTV-B1-08",
+      "level": 1,
+      "source_number": 8,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Chức năng chính của lọc gió động cơ (Engine air filter) là gì?",
+      "options": {
+        "A": "Lọc cặn bẩn trong bình chứa nhiên liệu",
+        "B": "Lọc sạch bụi bẩn từ không khí trước khi nạp vào buồng đốt",
+        "C": "Làm giảm tiếng ồn của ống xả",
+        "D": "Làm mát nước giải nhiệt động cơ"
+      },
+      "correct_answer": "B",
+      "explanation": "Không khí sạch giúp quá trình hòa trộn và cháy diễn ra hoàn hảo, đồng thời bảo vệ piston và xéc-măng khỏi bị mài mòn.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-09",
+      "level": 1,
+      "source_number": 9,
+      "category_code": "BAO_DUONG_DUNG_CU",
+      "section_title": null,
+      "question": "Thời điểm nào là chính xác và chuẩn kỹ thuật nhất để kiểm tra áp suất lốp xe ô tô?",
+      "options": {
+        "A": "Ngay sau khi chạy xe tốc độ cao trên cao tốc",
+        "B": "Khi lốp đang nguội (xe để yên vài giờ hoặc chạy chậm dưới 2 km)",
+        "C": "Khi xe đang đỗ dưới trời nắng gắt trong nhiều giờ",
+        "D": "Khi lốp đã bị xì hoàn toàn xuống mâm"
+      },
+      "correct_answer": "B",
+      "explanation": "Áp suất chuẩn của nhà sản xuất được tính ở trạng thái lốp nguội.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-10",
+      "level": 1,
+      "source_number": 10,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Khi kiểm tra má phanh đĩa, nếu lớp vật liệu ma sát mòn đến độ dày tối thiểu khoảng bao nhiêu thì KTV cần khuyến cáo thay thế?",
+      "options": {
+        "A": "Khoảng 10 mm",
+        "B": "Còn khoảng 1 mm - 2 mm (hoặc chạm mốc báo mòn)",
+        "C": "Chỉ thay khi mòn đến tận xương sắt và mất phanh hoàn toàn",
+        "D": "Khi xe chạy được đúng 10.000 km bất kể má phanh còn dày"
+      },
+      "correct_answer": "B",
+      "explanation": "Khi má phanh mòn xuống 1-2 mm, hiệu quả phanh suy giảm và có nguy cơ làm xước hỏng đĩa phanh.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-11",
+      "level": 1,
+      "source_number": 11,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Trong động cơ đốt trong 4 kỳ (4-stroke), thứ tự chuẩn của 4 hành trình là gì?",
+      "options": {
+        "A": "Nạp - Nén - Nổ (Sinh công) - Xả",
+        "B": "Nổ - Nạp - Nén - Xả",
+        "C": "Nén - Nạp - Xả - Nổ",
+        "D": "Xả - Nén - Nạp - Nổ"
+      },
+      "correct_answer": "A",
+      "explanation": "Đây là chu trình chuẩn gồm 4 kỳ: Hút hỗn hợp vào, nén lại, đốt sinh công đẩy piston, và đẩy khí cháy ra ngoài.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-12",
+      "level": 1,
+      "source_number": 12,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Bộ phận nào trong động cơ có nhiệm vụ chuyển đổi chuyển động tịnh tiến (lên xuống) của các piston thành chuyển động quay tròn?",
+      "options": {
+        "A": "Trục cam (Camshaft)",
+        "B": "Trục khuỷu (Crankshaft)",
+        "C": "Xéc-măng (Piston rings)",
+        "D": "Bu-gi (Spark plug)"
+      },
+      "correct_answer": "B",
+      "explanation": "Trục khuỷu nhận lực từ thanh truyền (tay biên) và chuyển đổi thành chuyển động quay để truyền tới hộp số.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-13",
+      "level": 1,
+      "source_number": 13,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Trên động cơ xăng truyền thống, bộ phận nào tạo ra tia lửa điện để đốt cháy hỗn hợp hòa khí trong buồng đốt?",
+      "options": {
+        "A": "Kim phun nhiên liệu (Injector)",
+        "B": "Máy phát điện (Alternator)",
+        "C": "Bu-gi (Spark plug)",
+        "D": "Van hằng nhiệt (Thermostat)"
+      },
+      "correct_answer": "C",
+      "explanation": "Bu-gi nhận điện cao áp từ hệ thống đánh lửa để phóng tia lửa đúng thời điểm cuối kỳ nén.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-14",
+      "level": 1,
+      "source_number": 14,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Nhiệm vụ chính của hệ thống làm mát động cơ là gì?",
+      "options": {
+        "A": "Duy trì nhiệt độ làm việc tối ưu của động cơ, tránh quá nhiệt",
+        "B": "Làm lạnh không khí trong khoang hành khách",
+        "C": "Làm mát dầu phanh",
+        "D": "Làm mát bề mặt lốp xe khi di chuyển tốc độ cao"
+      },
+      "correct_answer": "A",
+      "explanation": "Hệ thống làm mát giúp động cơ không bị quá nóng gây kẹt piston hoặc quá nguội làm tăng ma sát và tiêu hao nhiên liệu.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-15",
+      "level": 1,
+      "source_number": 15,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Đặc tính hóa học quan trọng nào của dầu phanh (Brake fluid) đòi hỏi kỹ thuật viên phải lưu ý thay định kỳ (thường 2 năm/40.000 km)?",
+      "options": {
+        "A": "Hút ẩm (hygroscopic), làm giảm điểm sôi của dầu theo thời gian",
+        "B": "Có gốc dầu mỏ nặng nên dễ bị đông đặc ở nhiệt độ thường",
+        "C": "Tự phân hủy thành chất khí dễ cháy khi dùng lâu",
+        "D": "Có thể dùng lẫn lộn giữa dầu phanh và dầu động cơ"
+      },
+      "correct_answer": "A",
+      "explanation": "Dầu phanh hút ẩm từ không khí, khi nước lẫn vào nhiều sẽ sôi tạo bọt khí khi phanh gấp, gây hiện tượng mất phanh.",
+      "overlap_group": "BRAKE_FLUID_HYGROSCOPIC"
+    },
+    {
+      "code": "KTV-B1-16",
+      "level": 1,
+      "source_number": 16,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Giảm xóc (Shock absorber) trong hệ thống treo của ô tô có chức năng chính là gì?",
+      "options": {
+        "A": "Chịu toàn bộ trọng lượng tĩnh của thân xe",
+        "B": "Dập tắt nhanh các dao động của lò xo/nhíp, giữ bánh xe bám đường ổn định",
+        "C": "Trực tiếp tạo ra lực ép má phanh vào đĩa phanh",
+        "D": "Hỗ trợ lực lái khi quay vô-lăng"
+      },
+      "correct_answer": "B",
+      "explanation": "Nếu không có giảm xóc, xe sẽ bị nhún nhảy liên tục sau khi qua ổ gà làm mất lái.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-17",
+      "level": 1,
+      "source_number": 17,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Hiện tượng vô-lăng bị rung lắc ở tốc độ cao (ví dụ trên 80 km/h) nguyên nhân phổ biến nhất thường xuất phát từ đâu?",
+      "options": {
+        "A": "Cần gạt nước bị lỏng",
+        "B": "Hết nước rửa kính",
+        "C": "Bánh xe trước bị mất cân bằng động (unbalanced wheels)",
+        "D": "Bóng đèn pha bị cháy"
+      },
+      "correct_answer": "C",
+      "explanation": "Khi trọng lượng bánh xe không phân bố đều, ở tốc độ cao sẽ tạo ra lực ly tâm gây rung lắc tay lái.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-18",
+      "level": 1,
+      "source_number": 18,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Chức năng chính của cầu chì (Fuse) trong hệ thống điện ô tô là gì?",
+      "options": {
+        "A": "Tăng điện áp từ 12V lên điện áp cao hơn",
+        "B": "Bảo vệ mạch điện và thiết bị khỏi quá tải, đoản mạch bằng cách tự đứt",
+        "C": "Lưu trữ điện năng khi tắt máy",
+        "D": "Điều chỉnh tần số nhấp nháy của đèn xi-nhan"
+      },
+      "correct_answer": "B",
+      "explanation": "Dây chì bên trong cầu chì sẽ nóng chảy và ngắt mạch khi dòng điện vượt quá định mức cho phép.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-19",
+      "level": 1,
+      "source_number": 19,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Trên hầu hết xe du lịch phổ thông hiện nay, điện áp định mức của hệ thống điện thân xe (ắc-quy và máy phát) là bao nhiêu?",
+      "options": {
+        "A": "Khoảng 220V - 380V xoay chiều",
+        "B": "Khoảng 1,5V - 3V một chiều",
+        "C": "Khoảng 12V - 14V một chiều (DC)",
+        "D": "Khoảng 48V một chiều"
+      },
+      "correct_answer": "C",
+      "explanation": "Ắc-quy danh định 12V, khi máy phát hoạt động sạc sẽ đẩy điện áp lên khoảng 13.8V - 14.5V.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B1-20",
+      "level": 1,
+      "source_number": 20,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Khi động cơ đang nổ máy nhưng đèn báo ắc-quy (Battery warning light) trên bảng đồng hồ táp-lô sáng liên tục, nguyên nhân có khả năng cao nhất là gì?",
+      "options": {
+        "A": "Cần châm thêm nước rửa kính lái",
+        "B": "Áp suất lốp xe bị thấp",
+        "C": "Máy phát điện (Alternator) không sạc hoặc hệ thống sạc gặp sự cố",
+        "D": "Cần thay bóng đèn pha cos mới"
+      },
+      "correct_answer": "C",
+      "explanation": "Khi máy phát không cung cấp được dòng điện sạc ngược lại cho hệ thống, đèn báo ắc-quy sẽ sáng để cảnh báo xe đang dùng hết điện dự trữ trong bình.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-01",
+      "level": 2,
+      "source_number": 1,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Tại sao động cơ diesel lại có tỷ số nén cao hơn nhiều so với động cơ xăng truyền thống?",
+      "options": {
+        "A": "Để phun nhiên liệu ở áp suất thấp hơn",
+        "B": "Để tự bốc cháy hỗn hợp không khí và dầu diesel nhờ nhiệt độ khí nén cao",
+        "C": "Để giảm tiếng ồn khi động cơ làm việc ở vòng tua cao",
+        "D": "Để sử dụng được bugi đánh lửa cỡ lớn hơn"
+      },
+      "correct_answer": "B",
+      "explanation": "Động cơ diesel không dùng bugi đánh lửa mà nén không khí đến nhiệt độ đủ cao để tự bốc cháy khi dầu được phun vào.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-02",
+      "level": 2,
+      "source_number": 2,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Hiện tượng \"kích nổ\" (đánh lửa sớm ngoài ý muốn) ở động cơ xăng thường do nguyên nhân nào sau đây gây ra?",
+      "options": {
+        "A": "Chỉ số Octan (RON) của xăng quá cao so với thiết kế",
+        "B": "Áp suất bơm nhiên liệu quá thấp",
+        "C": "Chỉ số Octan (RON) của xăng quá thấp hoặc muội than bám nhiều trong buồng đốt",
+        "D": "Khe hở xupap quá lớn"
+      },
+      "correct_answer": "C",
+      "explanation": "Xăng trị số Octan thấp dễ tự cháy sớm hoặc muội than nóng đỏ trong buồng đốt kích thích hỗn hợp cháy trước khi tia lửa điện phóng ra.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-03",
+      "level": 2,
+      "source_number": 3,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Trong hệ thống phun nhiên liệu dầu điện tử Common Rail (CRDi), nhiệm vụ chính của thanh cao áp (Rail) là gì?",
+      "options": {
+        "A": "Trực tiếp đốt cháy nhiên liệu trước khi vào xi-lanh",
+        "B": "Tích trữ và duy trì áp suất nhiên liệu cao ổn định cung cấp cho các kim phun",
+        "C": "Lọc bỏ nước và cặn bẩn từ bình dầu xuống bơm cao áp",
+        "D": "Điều chỉnh góc đánh lửa sớm của động cơ diesel"
+      },
+      "correct_answer": "B",
+      "explanation": "\"Common Rail\" nghĩa là đường ống chung, có nhiệm vụ lưu trữ lượng dầu áp suất cực cao và cung cấp đồng đều cho tất cả các kim phun.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-04",
+      "level": 2,
+      "source_number": 4,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Nhiệt độ nước làm mát của động cơ ô tô thường ổn định ở mức nào khi động cơ đã đạt nhiệt độ làm việc bình thường (nhờ van hằng nhiệt)?",
+      "options": {
+        "A": "Khoảng 40°C - 50°C",
+        "B": "Khoảng 85°C - 95°C",
+        "C": "Khoảng 120°C - 130°C",
+        "D": "Nhiệt độ môi trường bên ngoài"
+      },
+      "correct_answer": "B",
+      "explanation": "Đa số các động cơ ô tô hiện đại được thiết kế hoạt động tối ưu ở dải nhiệt độ nước làm mát từ 85°C đến 95°C.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-05",
+      "level": 2,
+      "source_number": 5,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Khi người lái đạp chân côn (ly hợp) để sang số, hiện tượng \"kẹt số hoặc khó vào số\" thường xuất phát từ nguyên nhân nào?",
+      "options": {
+        "A": "Dầu hộp số quá loãng",
+        "B": "Ly hợp không cắt hết (hành trình tự do quá lớn hoặc thiếu áp suất thủy lực/kín khí)",
+        "C": "Bánh đà bị rạn nứt bề mặt ngoài",
+        "D": "Lốp xe bị non hơi"
+      },
+      "correct_answer": "B",
+      "explanation": "Khi ly hợp không cắt hoàn toàn, trục sơ cấp hộp số vẫn bị động cơ kéo quay, làm bánh răng trong hộp số không đồng tốc để gài số.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-06",
+      "level": 2,
+      "source_number": 6,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Dầu hộp số tự động (ATF) ngoài nhiệm vụ bôi trơn và giảm ma sát còn có chức năng quan trọng nào khác?",
+      "options": {
+        "A": "Làm chất lỏng thủy lực truyền mô-men trong biến mô thủy lực và tản nhiệt",
+        "B": "Tăng chỉ số Octan cho khí thải",
+        "C": "Đóng vai trò làm dung dịch phanh chính",
+        "D": "Làm mát trực tiếp cho két nước làm mát động cơ"
+      },
+      "correct_answer": "A",
+      "explanation": "Trong hộp số tự động kiểu biến mô, ATF là môi chất truyền động lực chính và giúp làm mát các đĩa ma sát.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-07",
+      "level": 2,
+      "source_number": 7,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Khi đạp phanh gấp trên đường trơn trượt, hệ thống chống bó cứng phanh (ABS) hoạt động dựa trên nguyên tắc nào?",
+      "options": {
+        "A": "Ngắt hoàn toàn lực phanh để xe trượt quán tính",
+        "B": "Nhấp nhả áp lực phanh liên tục với tần số cao khi phát hiện bánh xe sắp bị bó cứng, giúp giữ khả năng điều khiển hướng lái",
+        "C": "Tăng gấp đôi áp suất phanh ở bánh sau",
+        "D": "Tự động kéo phanh tay điện tử"
+      },
+      "correct_answer": "B",
+      "explanation": "ABS điều khiển van thủy lực nhấp nhả phanh nhiều lần trong một giây để giữ cho bánh xe không bị trượt lết (mất lái).",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-08",
+      "level": 2,
+      "source_number": 8,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Ưu điểm nổi bật của hệ thống lái trợ lực điện (EPS) so với hệ thống lái trợ lực thủy lực truyền thống là gì?",
+      "options": {
+        "A": "Không cần dùng vô-lăng để bẻ lái",
+        "B": "Tiết kiệm nhiên liệu hơn và biến thiên lực trợ lực theo tốc độ xe (nhẹ khi đi chậm, đầm chắc khi đi nhanh)",
+        "C": "Dùng chung dầu với hộp số tự động",
+        "D": "Không bao giờ bị hư hỏng rô-tuyn lái"
+      },
+      "correct_answer": "B",
+      "explanation": "EPS chỉ tiêu thụ điện khi vô-lăng quay và dễ dàng lập trình lực trợ lực linh hoạt theo tốc độ xe.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-09",
+      "level": 2,
+      "source_number": 9,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Khi động cơ đã nổ máy ổn định, điện áp đo được ở hai đầu cọc bình ắc-quy (12V) đạt chuẩn thông thường nằm trong khoảng nào?",
+      "options": {
+        "A": "10.5V - 11.5V",
+        "B": "12.0V - 12.5V",
+        "C": "13.8V - 14.5V",
+        "D": "16.0V - 18.0V"
+      },
+      "correct_answer": "C",
+      "explanation": "Khi động cơ nổ, máy phát hoạt động bù điện và sạc cho bình ắc-quy ở dải điện áp ổn định từ 13.8V đến 14.5V.",
+      "overlap_group": "CHARGING_VOLTAGE"
+    },
+    {
+      "code": "KTV-B2-10",
+      "level": 2,
+      "source_number": 10,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Khi bật chìa khóa sang vị trí START nhưng động cơ không quay, nghe tiếng \"tạch tạch\" liên tục từ rơ-le đề (magnetic switch), nguyên nhân phổ biến nhất là gì?",
+      "options": {
+        "A": "Bugi đánh lửa bị mòn khe hở",
+        "B": "Bình ắc-quy bị yếu điện không đủ dòng để đóng rơ-le và quay mô-tơ đề",
+        "C": "Cảm biến trục cơ bị hỏng",
+        "D": "Lọc xăng bị tắc hoàn toàn"
+      },
+      "correct_answer": "B",
+      "explanation": "Khi không đủ dòng, rơ-le hút đóng lại làm sụt áp rồi nhả ra ngay, lặp liên tục tạo tiếng \"tạch tạch\".",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-11",
+      "level": 2,
+      "source_number": 11,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Cảm biến vị trí trục khuỷu (CKP - Crankshaft Position Sensor) trên động cơ có vai trò tối quan trọng nào?",
+      "options": {
+        "A": "Đo nhiệt độ khí xả để báo về đồng hồ táp-lô",
+        "B": "Xác định tốc độ quay và góc của trục khuỷu để ECU tính toán thời điểm phun xăng và đánh lửa chính xác",
+        "C": "Điều chỉnh áp suất lốp tự động",
+        "D": "Kiểm soát nhiệt độ dầu hộp số"
+      },
+      "correct_answer": "B",
+      "explanation": "Cảm biến CKP là \"nhịp tim\" của động cơ điện tử; nếu mất tín hiệu CKP, ECU sẽ ngắt phun xăng và đánh lửa.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-12",
+      "level": 2,
+      "source_number": 12,
+      "category_code": "BAO_DUONG_DUNG_CU",
+      "section_title": null,
+      "question": "Theo tiêu chuẩn bảo dưỡng định kỳ phổ biến, cốc lọc dầu động cơ (Oil filter) thường được khuyến cáo thay mới sau mỗi bao nhiêu ki-lô-mét?",
+      "options": {
+        "A": "Mỗi lần thay dầu động cơ (thường 5.000 - 10.000 km tùy loại dầu)",
+        "B": "Mỗi lần đại tu động cơ (100.000 km)",
+        "C": "50.000 km",
+        "D": "Chỉ thay khi xe không nổ máy được"
+      },
+      "correct_answer": "A",
+      "explanation": "Cốc lọc dầu giữ lại mạt kim loại và cặn bẩn, cần thay đồng bộ với mỗi lần thay dầu động cơ mới để tránh làm ô nhiễm dầu sạch.",
+      "overlap_group": "OIL_CHANGE_INTERVAL"
+    },
+    {
+      "code": "KTV-B2-13",
+      "level": 2,
+      "source_number": 13,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Khi tiến hành bảo dưỡng định kỳ hệ thống phanh đĩa, kỹ thuật viên cần kiểm tra hạng mục nào sau đây để đảm bảo an toàn?",
+      "options": {
+        "A": "Độ dày má phanh, độ mòn và đảo của đĩa phanh, tình trạng chụp bụi cao su pít-tông và độ ẩm dầu phanh",
+        "B": "Màu sơn của cùm phanh",
+        "C": "Dung tích bình chứa nước rửa kính",
+        "D": "Áp suất khí nén trong lốp dự phòng"
+      },
+      "correct_answer": "A",
+      "explanation": "Đây là các hạng mục cốt lõi của quy trình kiểm tra bảo dưỡng hệ thống phanh giúp đảm bảo lực dừng và độ tin cậy.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-14",
+      "level": 2,
+      "source_number": 14,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Động cơ xăng xả ra khói màu xanh lam (xanh dương) đậm kèm mùi khét dầu là biểu hiện điển hình của hiện tượng nào?",
+      "options": {
+        "A": "Nhiên liệu cháy không hoàn toàn do thừa xăng",
+        "B": "Dầu động cơ lọt vào buồng đốt (do hở xéc-măng, mòn bạc dẫn hướng xupap hoặc hỏng phớt gít xupap)",
+        "C": "Nước làm mát rò rỉ vào buồng đốt",
+        "D": "Tắc lọc gió động cơ"
+      },
+      "correct_answer": "B",
+      "explanation": "Dầu bôi trơn bị đốt cháy trong buồng đốt sẽ tạo ra khói màu xanh lam đặc trưng kèm mùi khét dầu nhớt.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-15",
+      "level": 2,
+      "source_number": 15,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Tiếng gõ \"lạch tạch, kim loại va đập sắc\" tần số theo vòng tua động cơ, thường kêu rõ khi thốc ga hoặc máy nguội, hay là biểu hiện của:",
+      "options": {
+        "A": "Quạt gió két nước bị lỏng ốc",
+        "B": "Khe hở xupap quá lớn hoặc bạc lót trục khuỷu/thanh truyền bị mòn lớn",
+        "C": "Dầu trợ lực lái thiếu",
+        "D": "Lốp xe mòn không đều"
+      },
+      "correct_answer": "B",
+      "explanation": "Khe hở nhiệt xupap lớn hoặc độ rơ bạc trục khuỷu/thanh truyền (dên) sẽ gây tiếng gõ cơ khí rõ rệt tỷ lệ thuận với vòng tua động cơ.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-16",
+      "level": 2,
+      "source_number": 16,
+      "category_code": "HVAC",
+      "section_title": null,
+      "question": "Trong hệ thống điều hòa ô tô, bộ phận nào có chức năng tách ẩm, lọc cặn bẩn và dự trữ môi chất lạnh (gas lạnh)?",
+      "options": {
+        "A": "Dàn nóng (Condenser)",
+        "B": "Máy nén (Compressor)",
+        "C": "Phin lọc gas / Bình chứa tích lũy (Receiver drier / Accumulator)",
+        "D": "Van tiết lưu (Expansion valve)"
+      },
+      "correct_answer": "C",
+      "explanation": "Phin lọc gas/bình tích lũy chứa chất hút ẩm và màng lọc để giữ cho gas lạnh tinh khiết, khô ráo trước khi vào van tiết lưu.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-17",
+      "level": 2,
+      "source_number": 17,
+      "category_code": "AN_TOAN_5S",
+      "section_title": null,
+      "question": "Khi sử dụng cầu nâng 2 trụ để nâng ô tô lên cao bảo dưỡng, thao tác bắt buộc nào sau đây phải thực hiện ngay sau khi các tay nâng tiếp xúc đúng điểm chịu lực của gầm xe?",
+      "options": {
+        "A": "Nâng xe lên cách mặt đất khoảng 10-20 cm rồi dừng lại kiểm tra độ cân bằng và khóa cơ khí an toàn",
+        "B": "Cho xe lên thẳng độ cao tối đa rồi chui xuống làm việc ngay",
+        "C": "Rút chìa khóa điện và mở toàn bộ 4 cửa xe",
+        "D": "Nổ máy xe liên tục trong lúc nâng"
+      },
+      "correct_answer": "A",
+      "explanation": "Đây là quy tắc an toàn chuẩn để kiểm tra độ bám của mấu nâng và sự ổn định của xe trước khi nâng lên cao hẳn.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-18",
+      "level": 2,
+      "source_number": 18,
+      "category_code": "AN_TOAN_5S",
+      "section_title": null,
+      "question": "Khi tháo ắc-quy ra khỏi xe ô tô để bảo dưỡng hoặc sửa chữa, bạn nên tháo cọc nào trước tiên để tránh vô tình gây chập mạch dụng cụ vào thân xe?",
+      "options": {
+        "A": "Tháo cọc dương (+) trước",
+        "B": "Tháo cọc âm (-) trước",
+        "C": "Tháo đồng thời cả hai cọc bằng kìm thường",
+        "D": "Tháo cầu chì tổng trước mà không cần tháo cọc ắc-quy"
+      },
+      "correct_answer": "B",
+      "explanation": "Tháo cọc âm (-) trước sẽ cắt đường mass của xe, sau đó nếu cờ-lê chạm sườn xe khi tháo cọc dương (+) cũng sẽ không gây chập mạch.",
+      "overlap_group": "BATTERY_NEG_FIRST"
+    },
+    {
+      "code": "KTV-B2-19",
+      "level": 2,
+      "source_number": 19,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Trên các động cơ diesel hiện đại, đèn báo \"DPF\" sáng trên đồng hồ táp-lô thường có ý nghĩa gì?",
+      "options": {
+        "A": "Bình dầu diesel đã gần cạn",
+        "B": "Bộ lọc hạt muội than diesel (DPF) bị bão hòa muội cần chạy tốc độ cao hoặc tiến hành tái sinh (Regeneration)",
+        "C": "Cảm biến áp suất lốp bị hỏng",
+        "D": "Nhiệt độ dầu hộp số quá cao"
+      },
+      "correct_answer": "B",
+      "explanation": "DPF (Diesel Particulate Filter) giữ muội than thải; khi đầy muội cần tái sinh đốt cháy muội than để làm sạch bộ lọc.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B2-20",
+      "level": 2,
+      "source_number": 20,
+      "category_code": "BAO_DUONG_DUNG_CU",
+      "section_title": null,
+      "question": "Dụng cụ đo nào sau đây được sử dụng trực tiếp để kiểm tra độ đảo (độ vênh) của đĩa phanh hoặc độ rơ trục cơ?",
+      "options": {
+        "A": "Thước kẹp (Vernier caliper)",
+        "B": "Đồng hồ so (Dial indicator) có chân đế từ",
+        "C": "Thước pan-me (Micrometer) đo trong",
+        "D": "Bút thử điện 12V"
+      },
+      "correct_answer": "B",
+      "explanation": "Đồng hồ so có độ chính xác cao (đến phần trăm hoặc phần nghìn mm) chuyên dùng để đo độ đảo, độ rơ và độ vuông góc.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-01",
+      "level": 3,
+      "source_number": 1,
+      "category_code": "DONG_CO",
+      "section_title": "PHẦN I: ĐỘNG CƠ ĐỐT TRONG & HỆ THỐNG NHIÊN LIỆU",
+      "question": "Trong động cơ xăng 4 kỳ, góc mở sớm và đóng muộn của xupap nạp có tác dụng chính là gì?",
+      "options": {
+        "A": "Giảm nhiệt độ buồng đốt khi động cơ chạy không tải.",
+        "B": "Lợi dụng quán tính dòng khí nạp để nạp đầy hỗn hợp vào xi-lanh hơn.",
+        "C": "Ngăn ngừa hiện tượng kích nổ ở tốc độ thấp.",
+        "D": "Giảm áp suất nén cuối kỳ nén để dễ khởi động."
+      },
+      "correct_answer": "B",
+      "explanation": "Mở sớm và đóng muộn xupap nạp giúp tận dụng vận tốc và quán tính của dòng khí nạp, tăng hệ số nạp đầy.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-02",
+      "level": 3,
+      "source_number": 2,
+      "category_code": "DONG_CO",
+      "section_title": "PHẦN I: ĐỘNG CƠ ĐỐT TRONG & HỆ THỐNG NHIÊN LIỆU",
+      "question": "Khi đo áp suất nén buồng đốt động cơ xăng, kỹ thuật viên cần thực hiện thao tác nào sau đây để kết quả chính xác?",
+      "options": {
+        "A": "Đóng hoàn toàn bướm ga và ngắt hệ thống đánh lửa.",
+        "B": "Mở hoàn toàn bướm ga, ngắt nhiên liệu và hệ thống đánh lửa.",
+        "C": "Để động cơ nguội hoàn toàn và giữ nguyên kim phun hoạt động.",
+        "D": "Tháo tất cả bugi nhưng giữ nguyên bướm ga ở vị trí không tải."
+      },
+      "correct_answer": "B",
+      "explanation": "Cần mở hoàn toàn bướm ga để không khí đi vào tự do, đồng thời ngắt phun xăng và đánh lửa để đảm bảo an toàn và tránh làm loãng dầu bôi trơn.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-03",
+      "level": 3,
+      "source_number": 3,
+      "category_code": "DONG_CO",
+      "section_title": "PHẦN I: ĐỘNG CƠ ĐỐT TRONG & HỆ THỐNG NHIÊN LIỆU",
+      "question": "Trong quá trình đo áp suất nén, nếu phát hiện áp suất một xi-lanh thấp hơn tiêu chuẩn nhưng tăng lên đáng kể sau khi châm một ít dầu động cơ qua lỗ bugi, nguyên nhân hư hỏng nằm ở đâu?",
+      "options": {
+        "A": "Xupap nạp hoặc xả bị hở, cháy rỗ.",
+        "B": "Thổi gioăng quy-lát (gioăng nắp máy).",
+        "C": "Xéc-măng khí hoặc lòng xi-lanh bị mòn.",
+        "D": "Nứt nắp quy-lát tại buồng đốt đó."
+      },
+      "correct_answer": "C",
+      "explanation": "Dầu động cơ tạm thời làm kín khe hở giữa xéc-măng và thành xi-lanh. Nếu áp suất tăng lên chứng tỏ xéc-măng hoặc xi-lanh bị mòn; nếu không đổi thì lỗi do xupap hoặc gioăng quy-lát.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-04",
+      "level": 3,
+      "source_number": 4,
+      "category_code": "DONG_CO",
+      "section_title": "PHẦN I: ĐỘNG CƠ ĐỐT TRONG & HỆ THỐNG NHIÊN LIỆU",
+      "question": "Tỷ lệ hòa khí lý tưởng (tỷ lệ stoichiometric) giữa không khí và nhiên liệu xăng để đốt cháy hoàn toàn là bao nhiêu?",
+      "options": {
+        "A": "12.5 : 1",
+        "B": "14.7 : 1",
+        "C": "16.5 : 1",
+        "D": "10.2 : 1"
+      },
+      "correct_answer": "B",
+      "explanation": "Tỷ lệ lý tưởng về khối lượng là 14,7 phần không khí : 1 phần xăng (tương ứng hệ số dư lượng không khí Lambda = 1).",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-05",
+      "level": 3,
+      "source_number": 5,
+      "category_code": "DONG_CO",
+      "section_title": "PHẦN I: ĐỘNG CƠ ĐỐT TRONG & HỆ THỐNG NHIÊN LIỆU",
+      "question": "Khi xem dữ liệu động (Data List), thông số Short Term Fuel Trim (STFT) hiển thị giá trị +22% trên động cơ xăng. Điều này phản ánh tình trạng gì?",
+      "options": {
+        "A": "Hỗn hợp đang quá giàu xăng, ECU đang giảm lượng phun.",
+        "B": "Hỗn hợp đang quá nghèo xăng (hoặc hở cổ hút), ECU đang tăng thêm lượng phun.",
+        "C": "Cảm biến oxy đang báo điện áp luôn ở mức cao (0.9V).",
+        "D": "Áp suất nhiên liệu đang cao vượt mức quy định."
+      },
+      "correct_answer": "B",
+      "explanation": "Giá trị Fuel Trim dương (+) nghĩa là cảm biến oxy báo hỗn hợp nghèo, buộc ECU phải cộng thêm thời gian mở kim phun để bù xăng.",
+      "overlap_group": "FUEL_TRIM_STFT"
+    },
+    {
+      "code": "KTV-B3-06",
+      "level": 3,
+      "source_number": 6,
+      "category_code": "DONG_CO",
+      "section_title": "PHẦN I: ĐỘNG CƠ ĐỐT TRONG & HỆ THỐNG NHIÊN LIỆU",
+      "question": "Hệ thống điều khiển phối khí thông minh (VVT-i / VTEC / CVVT) hoạt động chủ yếu dựa trên cơ cấu chấp hành nào để thay đổi góc cam?",
+      "options": {
+        "A": "Mô-tơ bước điều khiển trực tiếp trục cam.",
+        "B": "Van điều khiển dầu (OCV) cấp áp suất dầu bôi trơn vào bộ chấp hành VVT.",
+        "C": "Dây đai cam tự động co giãn theo nhiệt độ.",
+        "D": "Lực ly tâm của các quả văng cơ khí gắn trên puly cam."
+      },
+      "correct_answer": "B",
+      "explanation": "ECU điều khiển độ rộng xung (PWM) tới van OCV để phân phối áp suất dầu động cơ vào các khoang làm sớm hoặc làm muộn trên bánh răng cam.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-07",
+      "level": 3,
+      "source_number": 7,
+      "category_code": "DONG_CO",
+      "section_title": "PHẦN I: ĐỘNG CƠ ĐỐT TRONG & HỆ THỐNG NHIÊN LIỆU",
+      "question": "Trong động cơ Diesel Common Rail (CRDi), áp suất nhiên liệu trong ống phân phối (Rail) ở chế độ tải cao thường đạt khoảng bao nhiêu?",
+      "options": {
+        "A": "3 – 5 bar",
+        "B": "30 – 50 bar",
+        "C": "150 – 250 bar",
+        "D": "1.300 – 2.200 bar"
+      },
+      "correct_answer": "D",
+      "explanation": "Hệ thống Common Rail hiện đại nén nhiên liệu lên áp suất cực cao từ 1.300 đến hơn 2.000 bar để phun tơi sương trực tiếp vào buồng đốt.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-08",
+      "level": 3,
+      "source_number": 8,
+      "category_code": "DONG_CO",
+      "section_title": "PHẦN I: ĐỘNG CƠ ĐỐT TRONG & HỆ THỐNG NHIÊN LIỆU",
+      "question": "Nguyên nhân phổ biến nhất khiến động cơ Diesel Common Rail khó nổ khi máy nóng nhưng lại dễ nổ khi máy nguội là gì?",
+      "options": {
+        "A": "Hỏng bugi sấy (Glow plug).",
+        "B": "Lọt dầu hồi quá nhiều tại kim phun hoặc van điều áp (SCV/PCV) bị mòn.",
+        "C": "Tắc lọc gió động cơ.",
+        "D": "Hỏng cảm biến nhiệt độ khí nạp (IAT)."
+      },
+      "correct_answer": "B",
+      "explanation": "Khi máy nóng, độ nhớt dầu diesel giảm xuống; nếu kim phun bị mòn van điều khiển gây hồi dầu lớn, bơm cao áp không đủ áp suất Rail tối thiểu (thường >250 bar) để ECU cho phép mở kim.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-09",
+      "level": 3,
+      "source_number": 9,
+      "category_code": "DONG_CO",
+      "section_title": "PHẦN I: ĐỘNG CƠ ĐỐT TRONG & HỆ THỐNG NHIÊN LIỆU",
+      "question": "Khi lắp đặt dây đai cam (Timing Belt) hoặc xích cam mới, dấu căn cam trên bánh răng trục cam và trục khuỷu phải được đặt ở vị trí nào?",
+      "options": {
+        "A": "Piston số 1 ở điểm chết dưới (ĐCD) cuối kỳ xả.",
+        "B": "Piston số 1 ở điểm chết trên (ĐCT) cuối kỳ nén (hoặc đúng dấu chuẩn của nhà sản xuất).",
+        "C": "Piston số 4 ở điểm chết trên cuối kỳ nạp.",
+        "D": "Vị trí bất kỳ miễn là hai trục cam thẳng hàng nhau."
+      },
+      "correct_answer": "B",
+      "explanation": "Dấu chuẩn cơ khí thường đặt máy số 1 tại ĐCT cuối kỳ nén để đảm bảo pha phối khí chính xác tuyệt đối, tránh va chạm xupap vào đỉnh piston.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-10",
+      "level": 3,
+      "source_number": 10,
+      "category_code": "DONG_CO",
+      "section_title": "PHẦN I: ĐỘNG CƠ ĐỐT TRONG & HỆ THỐNG NHIÊN LIỆU",
+      "question": "Van hằng nhiệt (Thermostat) trong hệ thống làm mát động cơ có chức năng gì?",
+      "options": {
+        "A": "Tăng áp suất nước làm mát để nâng cao nhiệt độ sôi.",
+        "B": "Điều tiết dòng nước qua két làm mát giúp động cơ nhanh đạt và duy trì nhiệt độ làm việc tối ưu.",
+        "C": "Đóng ngắt quạt làm mát khi nhiệt độ nước vượt quá 95°C.",
+        "D": "Lọc cặn bẩn trong hệ thống nước làm mát."
+      },
+      "correct_answer": "B",
+      "explanation": "Khi máy nguội, van hằng nhiệt đóng đường nước ra két giúp máy nhanh ấm; khi đạt nhiệt độ mở (khoảng 82–88°C), van mở cho nước tuần hoàn qua két giải nhiệt.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-11",
+      "level": 3,
+      "source_number": 11,
+      "category_code": "DONG_CO",
+      "section_title": "PHẦN I: ĐỘNG CƠ ĐỐT TRONG & HỆ THỐNG NHIÊN LIỆU",
+      "question": "Hiện tượng nước làm mát có váng dầu động cơ và sủi bọt khí liên tục trong bình nước phụ khi nổ máy thường là dấu hiệu của hư hỏng nào?",
+      "options": {
+        "A": "Hỏng nắp két nước.",
+        "B": "Kẹt van hằng nhiệt ở trạng thái đóng.",
+        "C": "Thổi gioăng nắp quy-lát hoặc nứt thân máy/két sinh hàn dầu.",
+        "D": "Bơm nước bị mòn cánh quạt."
+      },
+      "correct_answer": "C",
+      "explanation": "Khí cháy áp suất cao và dầu bôi trơn lọt sang đường nước làm mát do hở gioăng quy-lát hoặc thủng két làm mát dầu (Oil cooler).",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-12",
+      "level": 3,
+      "source_number": 12,
+      "category_code": "DONG_CO",
+      "section_title": "PHẦN I: ĐỘNG CƠ ĐỐT TRONG & HỆ THỐNG NHIÊN LIỆU",
+      "question": "Khi siết bu-lông nắp quy-lát (nắp máy), tại sao bắt buộc phải siết theo trình tự từ giữa ra hai bên theo hình xoắn ốc và đúng mô-men quy định?",
+      "options": {
+        "A": "Để tiết kiệm thời gian thao tác cho kỹ thuật viên.",
+        "B": "Để ép đều gioăng quy-lát, tránh làm cong vênh nắp máy và đứt bu-lông.",
+        "C": "Để dễ dàng tháo ra trong lần bảo dưỡng tiếp theo.",
+        "D": "Để định tâm trục cam chính xác hơn."
+      },
+      "correct_answer": "B",
+      "explanation": "Siết từ trong ra ngoài giúp phân bố lực ép đồng đều lên bề mặt gioăng, triệt tiêu ứng suất dư gây cong vênh mặt phẳng nắp quy-lát.",
+      "overlap_group": "CYLINDER_HEAD_TORQUE"
+    },
+    {
+      "code": "KTV-B3-13",
+      "level": 3,
+      "source_number": 13,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "PHẦN II: ĐIỆN ĐỘNG CƠ, ĐIỆN THÂN XE & CHẨN ĐOÁN",
+      "question": "Khi sử dụng đồng hồ vạn năng (VOM) để đo kiểm tra sụt áp (Voltage Drop) trên đường dây cấp nguồn dương từ ắc quy đến củ đề khi khởi động, giá trị tối đa cho phép thông thường là bao nhiêu?",
+      "options": {
+        "A": "Không quá 0.5V",
+        "B": "Không quá 1.5V",
+        "C": "Không quá 2.5V",
+        "D": "Từ 3.0V đến 4.0V"
+      },
+      "correct_answer": "A",
+      "explanation": "Sụt áp trên đường dây nguồn chính không nên vượt quá 0.5V. Nếu cao hơn chứng tỏ dây dẫn bị oxy hóa, lỏng đầu cốt hoặc tiết diện kém.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-14",
+      "level": 3,
+      "source_number": 14,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "PHẦN II: ĐIỆN ĐỘNG CƠ, ĐIỆN THÂN XE & CHẨN ĐOÁN",
+      "question": "Cảm biến vị trí trục khuỷu (CKP) loại điện từ (Inductive) có đặc điểm nhận biết nào sau đây?",
+      "options": {
+        "A": "Có 3 dây (Nguồn 5V, Mass, Tín hiệu xung vuông).",
+        "B": "Có 2 dây (hoặc 3 dây nếu có bọc chống nhiễu), tự phát ra điện áp xoay chiều hình sin khi trục khuỷu quay.",
+        "C": "Cần nguồn cấp 12V từ rơ-le chính mới hoạt động được.",
+        "D": "Điện trở cuộn dây bên trong bằng 0 Ohm."
+      },
+      "correct_answer": "B",
+      "explanation": "Cảm biến loại từ trở biến thiên (Inductive) hoạt động dựa trên cảm ứng điện từ nên không cần nguồn nuôi, tự sinh ra tín hiệu điện áp xoay chiều dạng sóng sin.",
+      "overlap_group": "CKP_INDUCTIVE"
+    },
+    {
+      "code": "KTV-B3-15",
+      "level": 3,
+      "source_number": 15,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "PHẦN II: ĐIỆN ĐỘNG CƠ, ĐIỆN THÂN XE & CHẨN ĐOÁN",
+      "question": "Khi động cơ đã đạt nhiệt độ làm việc bình thường (vòng kín - Closed Loop), tín hiệu điện áp của cảm biến Oxy loại Zirconia (cảm biến số 1 trước bầu xúc tác) hoạt động tốt sẽ có dạng như thế nào?",
+      "options": {
+        "A": "Giữ cố định ở mức 0.45V.",
+        "B": "Dao động liên tục từ khoảng 0.1V đến 0.9V.",
+        "C": "Giữ cố định ở mức 3.3V.",
+        "D": "Dao động từ 1.5V đến 4.5V."
+      },
+      "correct_answer": "B",
+      "explanation": "Cảm biến Oxy Zirconia đảo chiều liên tục giữa mức nghèo (<0.45V) và giàu (>0.45V) khoảng 1–2 lần/giây để ECU hiệu chỉnh tỷ lệ hòa khí.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-16",
+      "level": 3,
+      "source_number": 16,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "PHẦN II: ĐIỆN ĐỘNG CƠ, ĐIỆN THÂN XE & CHẨN ĐOÁN",
+      "question": "Trong bô-bin đánh lửa tích hợp IC (loại 4 dây: +B, IGT, IGF, GND), tín hiệu IGF có chức năng gì?",
+      "options": {
+        "A": "Tín hiệu từ ECU gửi tới để kích hoạt đánh lửa.",
+        "B": "Tín hiệu phản hồi từ IC đánh lửa gửi về ECU xác nhận đã có tia lửa điện.",
+        "C": "Tín hiệu điều chỉnh góc đánh lửa sớm theo tải động cơ.",
+        "D": "Dây cấp nguồn dương 12V sau khóa điện."
+      },
+      "correct_answer": "B",
+      "explanation": "IGT là tín hiệu kích đánh lửa (Ignition Trigger), còn IGF (Ignition Confirmation) báo về ECU. Nếu mất IGF, ECU sẽ ngắt phun xăng xi-lanh tương ứng để bảo vệ bộ xúc tác khí thải.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-17",
+      "level": 3,
+      "source_number": 17,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "PHẦN II: ĐIỆN ĐỘNG CƠ, ĐIỆN THÂN XE & CHẨN ĐOÁN",
+      "question": "Trên mạng giao tiếp CAN tốc độ cao (High-Speed CAN) của ô tô, khi tắt khóa điện và rút giắc ắc quy, điện trở đo được giữa hai chân CAN-H và CAN-L tại giắc chẩn đoán DLC (chân 6 và chân 14) chuẩn là bao nhiêu?",
+      "options": {
+        "A": "0 Ohm",
+        "B": "60 Ohm",
+        "C": "120 Ohm",
+        "D": "1.000 Ohm"
+      },
+      "correct_answer": "B",
+      "explanation": "Mạng CAN có 2 điện trở đầu cuối 120 Ohm mắc song song ở hai hộp ECU ngoài cùng, do đó điện trở tương đương đo được là 60 Ohm.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-18",
+      "level": 3,
+      "source_number": 18,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "PHẦN II: ĐIỆN ĐỘNG CƠ, ĐIỆN THÂN XE & CHẨN ĐOÁN",
+      "question": "Khi kiểm tra dòng rò (Parasitic Draw) gây hiện tượng xe để qua đêm bị hết bình ắc quy, mức dòng rò tiêu chuẩn trên các dòng xe du lịch hiện đại sau khi các hộp đã vào chế độ ngủ (Sleep mode) là bao nhiêu?",
+      "options": {
+        "A": "Dưới 50 mA (0.05A)",
+        "B": "Từ 150 mA đến 250 mA",
+        "C": "Từ 0.5A đến 1.0A",
+        "D": "Bằng 0.00 mA tuyệt đối"
+      },
+      "correct_answer": "A",
+      "explanation": "Sau khoảng 15–30 phút khóa cửa để các hộp vào chế độ ngủ, dòng tiêu thụ duy trì bộ nhớ chỉ nên ở mức 15mA – 50mA.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-19",
+      "level": 3,
+      "source_number": 19,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "PHẦN II: ĐIỆN ĐỘNG CƠ, ĐIỆN THÂN XE & CHẨN ĐOÁN",
+      "question": "Khi động cơ đang nổ máy ở chế độ không tải và bật tải điện (đèn pha, điều hòa), điện áp nạp tiêu chuẩn đo tại hai cọc bình ắc quy nằm trong khoảng nào?",
+      "options": {
+        "A": "11.8V – 12.4V",
+        "B": "12.5V – 12.8V",
+        "C": "13.8V – 14.5V",
+        "D": "15.2V – 16.0V"
+      },
+      "correct_answer": "C",
+      "explanation": "Máy phát điện hoạt động bình thường sẽ duy trì điện áp hệ thống từ 13.8V đến 14.5V để vừa nuôi tải vừa nạp lại cho ắc quy.",
+      "overlap_group": "CHARGING_VOLTAGE"
+    },
+    {
+      "code": "KTV-B3-20",
+      "level": 3,
+      "source_number": 20,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "PHẦN II: ĐIỆN ĐỘNG CƠ, ĐIỆN THÂN XE & CHẨN ĐOÁN",
+      "question": "Mã lỗi OBD-II có ký hiệu bắt đầu bằng chữ cái 'U' (ví dụ: U0100) thuộc nhóm hệ thống nào?",
+      "options": {
+        "A": "Hệ thống truyền động (Powertrain - Động cơ, hộp số).",
+        "B": "Hệ thống khung gầm (Chassis - ABS, lái điện).",
+        "C": "Hệ thống thân xe (Body - Túi khí, điều hòa, khóa cửa).",
+        "D": "Hệ thống mạng giao tiếp dữ liệu giữa các hộp điều khiển (Network)."
+      },
+      "correct_answer": "D",
+      "explanation": "Theo chuẩn OBD-II: P (Powertrain), C (Chassis), B (Body), U (Network & Vehicle Integration - Lỗi giao tiếp mạng).",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-21",
+      "level": 3,
+      "source_number": 21,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "PHẦN II: ĐIỆN ĐỘNG CƠ, ĐIỆN THÂN XE & CHẨN ĐOÁN",
+      "question": "Rơ-le 4 chân thường dùng trên ô tô có các chân ký hiệu tiêu chuẩn 30, 85, 86, 87. Cặp chân nào nối với cuộn dây điều khiển của rơ-le?",
+      "options": {
+        "A": "Chân 30 và 87",
+        "B": "Chân 85 và 86",
+        "C": "Chân 30 và 85",
+        "D": "Chân 86 và 87"
+      },
+      "correct_answer": "B",
+      "explanation": "Chân 85 và 86 là hai đầu cuộn dây từ hóa; chân 30 là nguồn chờ tiếp điểm và chân 87 là ngõ ra tải khi rơ-le đóng.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-22",
+      "level": 3,
+      "source_number": 22,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "PHẦN II: ĐIỆN ĐỘNG CƠ, ĐIỆN THÂN XE & CHẨN ĐOÁN",
+      "question": "Trước khi tháo giắc nối hoặc thay thế các bộ phận thuộc hệ thống túi khí (SRS), quy trình an toàn bắt buộc phải thực hiện là gì?",
+      "options": {
+        "A": "Chỉ cần tắt khóa điện về vị trí OFF.",
+        "B": "Tháo cọc âm ắc quy và chờ tối thiểu 90 giây (hoặc theo tài liệu hãng) để tụ dự phòng xả hết điện.",
+        "C": "Rút cầu chì bơm xăng trước khi thao tác.",
+        "D": "Tháo cọc dương ắc quy trong khi động cơ đang nổ không tải."
+      },
+      "correct_answer": "B",
+      "explanation": "Hộp điều khiển túi khí có tụ điện dự phòng kích nổ khi xe mất nguồn do tai nạn, do đó phải ngắt cọc âm và chờ ít nhất 90 giây để tránh kích nổ ngoài ý muốn.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-23",
+      "level": 3,
+      "source_number": 23,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "PHẦN II: ĐIỆN ĐỘNG CƠ, ĐIỆN THÂN XE & CHẨN ĐOÁN",
+      "question": "Cảm biến lưu lượng khí nạp loại dây nhiệt (MAF - Hot Wire) đo lượng không khí đi vào động cơ bằng cách nào?",
+      "options": {
+        "A": "Đo độ lệch góc của cánh gạt cơ khí.",
+        "B": "Đo sự thay đổi dòng điện cần thiết để duy trì nhiệt độ dây sấy không đổi khi dòng khí đi qua làm nguội.",
+        "C": "Đo chênh lệch áp suất trước và sau bướm ga.",
+        "D": "Đếm số xung xoáy Karman tạo ra trong đường ống nạp."
+      },
+      "correct_answer": "B",
+      "explanation": "Luồng khí nạp đi qua làm nguội dây nhiệt, mạch điện tử tăng dòng điện để giữ nhiệt độ dây không đổi; cường độ dòng điện này tỷ lệ thuận với khối lượng khí nạp.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-24",
+      "level": 3,
+      "source_number": 24,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "PHẦN II: ĐIỆN ĐỘNG CƠ, ĐIỆN THÂN XE & CHẨN ĐOÁN",
+      "question": "Trong hệ thống khởi động, khi bật chìa khóa sang nấc START, bánh răng bendix lao ra ăn khớp với vành răng bánh đà nhưng mô-tơ đề không quay. Nguyên nhân có khả năng cao nhất là gì?",
+      "options": {
+        "A": "Đứt cuộn hút của chuột đề.",
+        "B": "Cháy tiếp điểm đồng (đĩa tiếp điểm) bên trong chuột đề hoặc hết chổi than mô-tơ đề.",
+        "C": "Hỏng công tắc vị trí số P/N.",
+        "D": "Mòn bánh răng bendix."
+      },
+      "correct_answer": "B",
+      "explanation": "Bánh răng lao ra chứng tỏ cuộn hút và cuộn giữ hoạt động tốt, nhưng đĩa tiếp điểm chưa đóng dòng chính hoặc mạch chổi than - cổ góp bị hở.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-25",
+      "level": 3,
+      "source_number": 25,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "PHẦN III: KHUNG GẦM, TRUYỀN LỰC & AN TOÀN CHỦ ĐỘNG",
+      "question": "Khi kiểm tra và thay thế dầu hộp số tự động (ATF) trên các dòng xe không có que thăm dầu (dùng ốc tràn), yếu tố nào quan trọng nhất quyết định mức dầu chính xác?",
+      "options": {
+        "A": "Đổ đúng số lít ghi trên vỏ chai dầu.",
+        "B": "Nhiệt độ dầu hộp số phải nằm trong dải tiêu chuẩn (thường 35°C – 45°C) khi nổ máy và mở ốc kiểm tra mức tràn.",
+        "C": "Tắt máy hoàn toàn và để xe nguội qua đêm rồi mới mở ốc kiểm tra.",
+        "D": "Nâng cầu xe nghiêng về phía sau 15 độ."
+      },
+      "correct_answer": "B",
+      "explanation": "Dầu ATF giãn nở lớn theo nhiệt độ. Phải đọc nhiệt độ dầu qua máy chẩn đoán và xả tràn khi đạt đúng dải nhiệt độ quy định trong lúc động cơ đang nổ.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-26",
+      "level": 3,
+      "source_number": 26,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "PHẦN III: KHUNG GẦM, TRUYỀN LỰC & AN TOÀN CHỦ ĐỘNG",
+      "question": "Hiện tượng xe bị rung giật mạnh khi tăng tốc ở dải tốc độ 60–80 km/h nhưng hết rung ngay khi nhả chân ga thường do hư hỏng bộ phận nào?",
+      "options": {
+        "A": "Mất cân bằng động lốp trước.",
+        "B": "Mòn bi chữ thập hoặc bát trong (cốc bi ba chạc) của trục láp (bán trục).",
+        "C": "Cong đĩa phanh trước.",
+        "D": "Hỏng giảm xóc sau."
+      },
+      "correct_answer": "B",
+      "explanation": "Khi tăng tốc, mô-men xoắn truyền qua trục láp lớn khiến bi ba chạc bị rơ/mòn gây lắc ngang đầu xe; khi nhả ga hết lực kéo thì hiện tượng rung biến mất.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-27",
+      "level": 3,
+      "source_number": 27,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "PHẦN III: KHUNG GẦM, TRUYỀN LỰC & AN TOÀN CHỦ ĐỘNG",
+      "question": "Góc đặt bánh xe nào có chức năng chính là tạo lực tự trả lái (giúp vô lăng tự quay về vị trí thẳng sau khi vào cua) và ổn định hướng chuyển động ở tốc độ cao?",
+      "options": {
+        "A": "Góc Camber (góc nghiêng ngang bánh xe).",
+        "B": "Góc Caster (góc nghiêng dọc trụ xoay đứng).",
+        "C": "Độ chụm (Toe-in / Toe-out).",
+        "D": "Góc Kingpin (SAI)."
+      },
+      "correct_answer": "B",
+      "explanation": "Góc Caster dương tạo ra cánh tay đòn kéo phía trước điểm tiếp xúc lốp với mặt đường, giúp bánh xe luôn có xu hướng tự thẳng lái.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-28",
+      "level": 3,
+      "source_number": 28,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "PHẦN III: KHUNG GẦM, TRUYỀN LỰC & AN TOÀN CHỦ ĐỘNG",
+      "question": "Khi bảo dưỡng hệ thống phanh đĩa, thao tác bôi mỡ chuyên dụng (mỡ chịu nhiệt gốc silicone/gốm) lên ắc phanh (chốt trượt cùm phanh) có tác dụng gì?",
+      "options": {
+        "A": "Làm giảm ma sát giữa má phanh và đĩa phanh.",
+        "B": "Giúp cùm phanh trượt êm ái, tránh kẹt bó phanh và mòn lệch má phanh.",
+        "C": "Ngăn dầu phanh rò rỉ ra ngoài piston.",
+        "D": "Tăng áp suất thủy lực tác dụng lên má phanh."
+      },
+      "correct_answer": "B",
+      "explanation": "Phanh đĩa dạng cùm bơi cần chốt trượt di chuyển tự do để ép đều cả hai má phanh trong và ngoài vào đĩa.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-29",
+      "level": 3,
+      "source_number": 29,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "PHẦN III: KHUNG GẦM, TRUYỀN LỰC & AN TOÀN CHỦ ĐỘNG",
+      "question": "Trên các xe trang bị phanh tay điện tử (EPB), trước khi ép piston phanh sau để thay má phanh mới, kỹ thuật viên bắt buộc phải làm gì?",
+      "options": {
+        "A": "Dùng cảo cơ khí ép mạnh piston vào hết cỡ.",
+        "B": "Sử dụng máy chẩn đoán đưa hệ thống EPB về chế độ bảo dưỡng (Service Mode) để mô-tơ thu hồi trục vít.",
+        "C": "Xả hết dầu phanh ở bánh sau rồi mới ép piston.",
+        "D": "Kéo phanh tay lên rồi dùng búa gõ nhẹ vào cùm phanh."
+      },
+      "correct_answer": "B",
+      "explanation": "Nếu dùng cảo ép trực tiếp khi mô-tơ chưa thu trục vít sẽ làm vỡ cụm mô-tơ phanh tay điện tử.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-30",
+      "level": 3,
+      "source_number": 30,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "PHẦN III: KHUNG GẦM, TRUYỀN LỰC & AN TOÀN CHỦ ĐỘNG",
+      "question": "Dầu phanh DOT 3 và DOT 4 có tính chất hút ẩm rất mạnh. Khi tỷ lệ nước lẫn trong dầu phanh vượt quá 3%, nguy hiểm lớn nhất xảy ra khi xe đổ đèo là gì?",
+      "options": {
+        "A": "Dầu phanh bị đông đặc làm kẹt cứng bánh xe.",
+        "B": "Nhiệt độ sôi của dầu giảm mạnh, gây hiện tượng sôi dầu tạo bọt khí (Vapor Lock) làm mất phanh đột ngột.",
+        "C": "Làm nở phớt cao su trong tổng phanh.",
+        "D": "Làm cháy cảm biến tốc độ bánh xe ABS."
+      },
+      "correct_answer": "B",
+      "explanation": "Nước sôi ở 100°C tạo ra bọt khí chịu nén trong đường ống thủy lực, khiến bàn đạp phanh bị hẫng sâu và mất lực phanh.",
+      "overlap_group": "BRAKE_FLUID_HYGROSCOPIC"
+    },
+    {
+      "code": "KTV-B3-31",
+      "level": 3,
+      "source_number": 31,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "PHẦN III: KHUNG GẦM, TRUYỀN LỰC & AN TOÀN CHỦ ĐỘNG",
+      "question": "Cảm biến tốc độ bánh xe ABS loại chủ động (Active Wheel Speed Sensor - loại Hall/MRE) khác với loại thụ động (cảm ứng từ) ở điểm nào?",
+      "options": {
+        "A": "Có thể đo được tốc độ bánh xe ngay cả khi xe chạy rất chậm (gần bằng 0 km/h).",
+        "B": "Không cần nguồn điện cấp từ hộp điều khiển ABS.",
+        "C": "Tạo ra tín hiệu dạng sóng hình sin có biên độ thay đổi theo tốc độ.",
+        "D": "Có 3 dây tín hiệu riêng biệt."
+      },
+      "correct_answer": "A",
+      "explanation": "Cảm biến ABS chủ động (2 dây) dùng nguồn cấp từ hộp ABS và xuất ra tín hiệu xung vuông nên nhận biết chính xác chuyển động ở tốc độ cực thấp.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-32",
+      "level": 3,
+      "source_number": 32,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "PHẦN III: KHUNG GẦM, TRUYỀN LỰC & AN TOÀN CHỦ ĐỘNG",
+      "question": "Sau khi tháo thước lái hoặc sửa chữa hệ thống treo làm thay đổi góc lái trên xe trang bị hệ thống cân bằng điện tử (ESP/VSC) và trợ lực lái điện (EPS), kỹ thuật viên cần thực hiện thao tác hiệu chỉnh nào bằng máy chẩn đoán?",
+      "options": {
+        "A": "Học lại vị trí bướm ga (Throttle Body Relearn).",
+        "B": "Hiệu chỉnh điểm 0 của cảm biến góc lái (Steering Angle Sensor Zero Point Calibration).",
+        "C": "Reset thông số học của hộp số tự động.",
+        "D": "Đăng ký lại mã kim phun."
+      },
+      "correct_answer": "B",
+      "explanation": "Hệ thống EPS và ESP cần biết chính xác vị trí vô lăng thẳng lái (0 độ) để tính toán lực trợ lực và can thiệp ổn định thân xe chính xác.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-33",
+      "level": 3,
+      "source_number": 33,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "PHẦN III: KHUNG GẦM, TRUYỀN LỰC & AN TOÀN CHỦ ĐỘNG",
+      "question": "Trong bộ ly hợp (côn) xe số sàn, khi bàn đạp côn không có hành trình tự do (cắt côn quá sát/căng), hậu quả gì sẽ xảy ra?",
+      "options": {
+        "A": "Khó vào số lùi và số 1.",
+        "B": "Bi tê luôn tỳ lên lò xo đĩa gây mòn nhanh bi tê và làm trượt đĩa ma sát (cháy côn).",
+        "C": "Đạp côn bị nặng hơn bình thường nhưng không ảnh hưởng độ bền.",
+        "D": "Dầu côn bị trào ngược lên bình chứa."
+      },
+      "correct_answer": "B",
+      "explanation": "Không có hành trình tự do khiến bi tê luôn ép nhẹ vào các nan lò xo mặt trời, làm giảm lực ép lên đĩa côn gây trượt côn và hỏng bi tê.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-34",
+      "level": 3,
+      "source_number": 34,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "PHẦN III: KHUNG GẦM, TRUYỀN LỰC & AN TOÀN CHỦ ĐỘNG",
+      "question": "Khi tháo lắp lốp xe có trang bị cảm biến áp suất lốp gắn trong (TPMS), vị trí nào trên lốp cần được thao tác cẩn thận nhất để tránh làm gãy van cảm biến?",
+      "options": {
+        "A": "Khu vực đối diện 180 độ với chân van.",
+        "B": "Khu vực ngay tại vị trí chân van cảm biến khi ép tanh lốp và dùng lơ-via nạy lốp.",
+        "C": "Mặt hoa lốp tiếp xúc trực tiếp với mặt đường.",
+        "D": "Thành lốp phía mặt trong của bánh xe."
+      },
+      "correct_answer": "B",
+      "explanation": "Cảm biến TPMS gắn liền ngay dưới chân van; cần đặt vị trí chân van đúng góc quy định trên máy ra vào lốp để tránh lưỡi ép hoặc tanh lốp chèn gãy.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-35",
+      "level": 3,
+      "source_number": 35,
+      "category_code": "HVAC",
+      "section_title": "PHẦN IV: ĐIỀU HÒA KHÔNG KHÍ (HVAC), AN TOÀN & QUY TRÌNH XƯỞNG",
+      "question": "Khi kết nối bộ đồng hồ đo áp suất gas điều hòa (sử dụng môi chất R134a) lúc động cơ nổ ở vòng tua 1.500 vòng/phút và bật lạnh tối đa, dải áp suất tiêu chuẩn ở đường thấp áp (LP) và cao áp (HP) là bao nhiêu?",
+      "options": {
+        "A": "LP: 0.5 – 1.0 bar | HP: 5 – 8 bar",
+        "B": "LP: 1.5 – 2.5 bar | HP: 14 – 17 bar",
+        "C": "LP: 4.0 – 5.5 bar | HP: 22 – 28 bar",
+        "D": "LP: 10 – 12 bar | HP: 14 – 17 bar"
+      },
+      "correct_answer": "B",
+      "explanation": "Với môi chất R134a ở nhiệt độ môi trường bình thường, áp suất thấp áp đạt 1.5 – 2.5 bar (22 – 36 psi) và cao áp đạt 14 – 17 bar (200 – 250 psi).",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-36",
+      "level": 3,
+      "source_number": 36,
+      "category_code": "HVAC",
+      "section_title": "PHẦN IV: ĐIỀU HÒA KHÔNG KHÍ (HVAC), AN TOÀN & QUY TRÌNH XƯỞNG",
+      "question": "Khi đo áp suất hệ thống điều hòa, nếu cả đường thấp áp và cao áp đều cao hơn mức tiêu chuẩn rất nhiều, đồng thời đường ống cao áp nóng rát, nguyên nhân thường gặp nhất là gì?",
+      "options": {
+        "A": "Thiếu gas lạnh trong hệ thống.",
+        "B": "Nạp quá nhiều gas hoặc giải nhiệt dàn nóng kém (quạt két nước/dàn nóng hỏng, dàn nóng bẩn).",
+        "C": "Tắc phin lọc gas hoặc kẹt đóng van tiết lưu.",
+        "D": "Lốc lạnh bị tụt áp suất nén."
+      },
+      "correct_answer": "B",
+      "explanation": "Quá nhiều gas hoặc dàn nóng không giải nhiệt được khiến môi chất không ngưng tụ tốt, đẩy áp suất toàn hệ thống tăng cao.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-37",
+      "level": 3,
+      "source_number": 37,
+      "category_code": "HVAC",
+      "section_title": "PHẦN IV: ĐIỀU HÒA KHÔNG KHÍ (HVAC), AN TOÀN & QUY TRÌNH XƯỞNG",
+      "question": "Môi chất lạnh thế hệ mới R1234yf được sử dụng trên nhiều dòng xe đời mới hiện nay có đặc tính an toàn nào cần đặc biệt lưu ý so với R134a?",
+      "options": {
+        "A": "Có tính ăn mòn kim loại đồng rất mạnh.",
+        "B": "Có tính dễ cháy nhẹ (phân loại A2L), cần tránh tia lửa trần và dùng máy nạp chuyên biệt cho R1234yf.",
+        "C": "Có áp suất làm việc cao gấp 5 lần R134a.",
+        "D": "Gây đóng băng ngay lập tức khi tiếp xúc với không khí."
+      },
+      "correct_answer": "B",
+      "explanation": "R1234yf thân thiện môi trường hơn nhưng thuộc nhóm dễ cháy nhẹ (A2L), đầu nối và thiết bị nạp được thiết kế khác biệt hoàn toàn với R134a.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-38",
+      "level": 3,
+      "source_number": 38,
+      "category_code": "AN_TOAN_5S",
+      "section_title": "PHẦN IV: ĐIỀU HÒA KHÔNG KHÍ (HVAC), AN TOÀN & QUY TRÌNH XƯỞNG",
+      "question": "Khi nâng xe bằng cầu nâng 2 trụ, vị trí đặt tay nâng (đệm cao su) phải nằm ở đâu để đảm bảo an toàn tuyệt đối?",
+      "options": {
+        "A": "Đặt trực tiếp vào đáy các-te dầu động cơ hoặc sàn tôn mỏng.",
+        "B": "Đặt đúng các điểm chịu lực (điểm kích/nâng) quy định trên khung sườn xe và khóa hãm an toàn của cầu nâng sau khi nâng.",
+        "C": "Đặt vào càng chữ A của hệ thống treo trước.",
+        "D": "Đặt vào ống xả hoặc bình nhiên liệu."
+      },
+      "correct_answer": "B",
+      "explanation": "Đặt đúng điểm chịu lực khung xe giúp phân bổ trọng tâm cân bằng, tránh móp méo gầm và bắt buộc phải hạ cầu vào ngàm khóa cơ khí trước khi chui xuống gầm làm việc.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-39",
+      "level": 3,
+      "source_number": 39,
+      "category_code": "AN_TOAN_5S",
+      "section_title": "PHẦN IV: ĐIỀU HÒA KHÔNG KHÍ (HVAC), AN TOÀN & QUY TRÌNH XƯỞNG",
+      "question": "Đối với các dòng xe Hybrid (HEV) hoặc xe điện (EV), các dây cáp điện cao áp (điện áp từ 200V đến 800V) được nhà sản xuất quy định nhận diện bằng màu sắc nào?",
+      "options": {
+        "A": "Màu đỏ tươi",
+        "B": "Màu vàng chanh",
+        "C": "Màu cam",
+        "D": "Màu xanh dương"
+      },
+      "correct_answer": "C",
+      "explanation": "Theo tiêu chuẩn an toàn ô tô quốc tế, toàn bộ dây cáp và giắc nối hệ thống điện cao áp đều được bọc vỏ màu cam để cảnh báo nguy hiểm.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B3-40",
+      "level": 3,
+      "source_number": 40,
+      "category_code": "AN_TOAN_5S",
+      "section_title": "PHẦN IV: ĐIỀU HÒA KHÔNG KHÍ (HVAC), AN TOÀN & QUY TRÌNH XƯỞNG",
+      "question": "Trước khi bàn giao xe cho Cố vấn dịch vụ hoặc bộ phận kiểm tra chất lượng (KCS), bước kiểm tra cuối cùng nào thể hiện tác phong chuyên nghiệp của KTV Bậc 3?",
+      "options": {
+        "A": "Xóa toàn bộ mã lỗi lịch sử, kiểm tra lại các chi tiết đã tháo lắp, vệ sinh sạch khoang máy và chạy thử xác nhận hết bệnh.",
+        "B": "Chỉ cần nổ máy tại chỗ 1 phút và tháo bọc ghế.",
+        "C": "Cất hết phụ tùng cũ của khách vào thùng rác của xưởng.",
+        "D": "Đóng nắp ca-pô ngay sau khi lắp xong chi tiết cuối cùng."
+      },
+      "correct_answer": "A",
+      "explanation": "Kiểm tra chéo lực siết, xóa lỗi lịch sử, chạy thử xác nhận sửa chữa triệt để, giữ phụ tùng cũ trả khách (nếu có) và vệ sinh sạch sẽ là quy trình chuẩn của KTV Bậc 3.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-01",
+      "level": 4,
+      "source_number": 1,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Trong hệ thống phun nhiên liệu Common Rail (CRDi) trên động cơ Diesel hiện đại, áp suất nhiên liệu tại ống phân phối (rail) được điều khiển chủ yếu bởi bộ phận nào?",
+      "options": {
+        "A": "Bơm tiếp vận (Feed pump) đặt trong thùng nhiên liệu.",
+        "B": "Van điều áp (Pressure Regulator) hoặc van điều khiển lưu lượng (SCV) trên bơm cao áp/ống rail.",
+        "C": "Kim phun loại Piezo hoặc Solenoid.",
+        "D": "Bộ làm mát khí nạp (Intercooler)."
+      },
+      "correct_answer": "B",
+      "explanation": "Van điều áp/SCV nhận tín hiệu từ ECU động cơ để xả bớt hoặc tiết lưu lượng dầu, giữ áp suất thực tế trong ống rail khớp hoàn hảo với giá trị mục tiêu.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-02",
+      "level": 4,
+      "source_number": 2,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Khi cảm biến oxy (O2/Lambda) trước bộ xúc tác khí thải trên động cơ xăng báo giá trị điện áp thấp liên tục (dưới 0.2V), ECU sẽ hiểu trạng thái hòa khí như thế nào và thực hiện điều chỉnh ra sao?",
+      "options": {
+        "A": "Hòa khí quá đậm -> ECU giảm thời gian phun.",
+        "B": "Hòa khí quá nghèo -> ECU tăng thời gian phun.",
+        "C": "Hòa khí chuẩn (Stoichiometric) -> ECU giữ nguyên góc đánh lửa.",
+        "D": "Cảm biến bị hở mạch tiếp địa -> ECU ngắt hoàn toàn bơm xăng."
+      },
+      "correct_answer": "B",
+      "explanation": "Điện áp thấp từ cảm biến oxy cho thấy hàm lượng oxy trong khí xả lớn (hòa khí nghèo), ECU sẽ bù lại bằng cách kéo dài thời gian mở kim phun (Rich command).",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-03",
+      "level": 4,
+      "source_number": 3,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Trên động cơ tăng áp biến thiên hình học (VGT - Variable Geometry Turbocharger), các cánh dẫn hướng (vane) ở phía cửa xả sẽ thay đổi vị trí như thế nào khi động cơ hoạt động ở chế độ vòng tua thấp, tải nhỏ?",
+      "options": {
+        "A": "Khép nhỏ lại để tăng tốc độ dòng khí xả thổi vào tầng cánh tua-bin.",
+        "B": "Mở rộng tối đa để giảm áp lực khí xả ngược.",
+        "C": "Đóng hoàn toàn để dừng quay tua-bin.",
+        "D": "Không thay đổi góc nghiêng mà chỉ dịch chuyển tịnh tiến dọc trục."
+      },
+      "correct_answer": "A",
+      "explanation": "Ở vòng tua thấp, dòng khí xả yếu, việc khép nhỏ các cánh VGT tạo ra tiết diện hẹp giúp tăng vận tốc khí xả thổi vào tua-bin, triệt tiêu hiện tượng trễ tăng áp (turbo lag).",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-04",
+      "level": 4,
+      "source_number": 4,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Chức năng của cơ cấu khóa biến mô (Lock-up clutch) trong hộp số tự động thủy lực là gì?",
+      "options": {
+        "A": "Giúp xe khởi hành từ trạng thái đứng yên mượt mà hơn mà không bị chết máy.",
+        "B": "Ngắt hoàn toàn truyền động từ động cơ khi xe dừng hẳn ở đèn đỏ.",
+        "C": "Kết nối cơ khí trực tiếp giữa cánh bơm (impeller) và cánh tua-bin (turbine) để loại bỏ tổn hao trượt ở tốc độ cao.",
+        "D": "Tăng tỷ số truyền nhân mô-men khi xe tăng tốc gấp."
+      },
+      "correct_answer": "C",
+      "explanation": "Khi xe chạy ổn định trên cao tốc, việc trượt thủy lực gây tổn hao năng lượng; Lock-up clutch ép cánh bơm và tua-bin quay cứng với nhau để tiết kiệm nhiên liệu.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-05",
+      "level": 4,
+      "source_number": 5,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Hiện tượng gì xảy ra với hai bánh xe chủ động khi một bên bánh xe sa vào vũng bùn trơn trượt (đối với xe dùng hệ thống vi sai mở truyền thống)?",
+      "options": {
+        "A": "Bánh xe trên mặt đường khô sẽ nhận toàn bộ mô-men xoắn lớn nhất để kéo xe đi.",
+        "B": "Bánh xe trên mặt trơn quay tít, bánh xe trên mặt bám đứng yên và xe không di chuyển.",
+        "C": "Hộp vi sai tự động khóa cứng 100% để truyền toàn bộ lực sang bánh bám.",
+        "D": "Hộp số tự động ngắt động cơ để bảo vệ bán trục."
+      },
+      "correct_answer": "B",
+      "explanation": "Vi sai mở luôn phân chia mô-men xoắn bằng nhau cho 2 bánh; vì bánh ở vũng bùn có lực cản ma sát gần như bằng 0 nên bánh bám cũng chỉ nhận được mô-men bằng 0.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-06",
+      "level": 4,
+      "source_number": 6,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Trong quá trình phanh gấp có sự can thiệp của hệ thống ABS, trạng thái hoạt động của van giữ (Hold valve) và van xả (Release valve) trong bộ điều áp thủy lực (Hydraulic modulator) khi bánh xe có nguy cơ bó cứng là gì?",
+      "options": {
+        "A": "Van giữ đóng, van xả mở để giảm áp suất dầu đến xi-lanh phanh bánh xe.",
+        "B": "Cả van giữ và van xả đều mở hoàn toàn cùng lúc.",
+        "C": "Van giữ mở, van xả đóng để gia tăng áp suất dầu đột ngột.",
+        "D": "Cả hai van đều đóng ngắt liên tục để giữ nguyên áp suất không đổi."
+      },
+      "correct_answer": "A",
+      "explanation": "Khi đóng van giữ và mở van xả, áp suất dầu tại kẹp phanh (caliper) thoát về bình chứa, giúp bánh xe nhả phanh và lấy lại độ bám đường.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-07",
+      "level": 4,
+      "source_number": 7,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Trên hệ thống lái trợ lực điện (EPS), khi cảm biến mô-men xoắn (Torque sensor) bị lỗi mất tín hiệu hoặc hở mạch, hiện tượng nào sau đây sẽ xảy ra?",
+      "options": {
+        "A": "Vô-lăng tự động quay hết lái sang một bên gây mất kiểm soát.",
+        "B": "Đèn báo lỗi EPS sáng lên và hệ thống chuyển về chế độ lái cơ khí nặng.",
+        "C": "Hệ thống phanh tự động kích hoạt để dừng xe khẩn cấp.",
+        "D": "Tỷ số truyền của thanh răng thước lái tự động chuyển sang vô cấp."
+      },
+      "correct_answer": "B",
+      "explanation": "Để đảm bảo an toàn, khi ECU EPS phát hiện lỗi phần cứng hoặc cảm biến chính, nó sẽ ngắt trợ lực điện và xe trở về trạng thái lái cơ khí thuần túy.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-08",
+      "level": 4,
+      "source_number": 8,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": null,
+      "question": "Hệ thống treo khí nén điện tử chủ động sử dụng van khí để thay đổi chiều cao và độ cứng giảm xóc. Khi xe vào cua gấp tốc độ cao, ECU treo chủ động thường điều chỉnh thế nào?",
+      "options": {
+        "A": "Tăng áp suất khí nén ở các bầu hơi phía ngoài góc cua để chống văng và hạn chế nghiêng thân xe (body roll).",
+        "B": "Xả kiệt khí ở cả 4 bầu hơi để hạ thấp trọng tâm sát mặt đường ngay lập tức.",
+        "C": "Chỉ tác động siết phanh bánh sau mà giữ nguyên áp suất bầu hơi.",
+        "D": "Mở van xả lớn ở tất cả các bầu hơi để làm mềm giảm xóc hấp thu lực."
+      },
+      "correct_answer": "A",
+      "explanation": "Lực ly tâm đẩy thân xe nghiêng về phía ngoài cua, tăng áp suất bầu hơi phía ngoài giúp giữ vững thân xe và tăng độ bám.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-09",
+      "level": 4,
+      "source_number": 9,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Trong mạng giao tiếp CAN-bus tốc độ cao (CAN-High và CAN-Low), khi hệ thống đang ở trạng thái truyền dữ liệu tích cực (Dominant), điện áp trên đường dây CAN-High xấp xỉ bằng bao nhiêu?",
+      "options": {
+        "A": "Khoảng 2.5V (điện áp trạng thái tĩnh/Recessive).",
+        "B": "Khoảng 3.5V (và CAN-Low giảm xuống khoảng 1.5V).",
+        "C": "Khoảng 5.0V chuẩn TTL.",
+        "D": "Khoảng 0V."
+      },
+      "correct_answer": "B",
+      "explanation": "Ở trạng thái Dominant (chiếm ưu thế), CAN-High tăng lên ~3.5V và CAN-Low kéo xuống ~1.5V, tạo độ chênh lệch 2V để các ECU nhận diện bit \"0\".",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-10",
+      "level": 4,
+      "source_number": 10,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Cảm biến vị trí trục khuỷu (CKP) loại điện từ (Inductive type) sinh ra tín hiệu điện áp có đặc điểm gì khi tốc độ quay của trục khuỷu tăng lên?",
+      "options": {
+        "A": "Cả biên độ (Volt) và tần số (Hz) của tín hiệu sóng sin đều tăng lên.",
+        "B": "Tần số tăng nhưng biên độ điện áp luôn cố định 5V.",
+        "C": "Tín hiệu chuyển đổi hoàn toàn sang dạng sóng vuông số (Digital square wave).",
+        "D": "Tần số giảm dần để tương thích với bộ lọc thông thấp của ECU."
+      },
+      "correct_answer": "A",
+      "explanation": "Theo định luật cảm ứng điện từ Faraday, tốc độ biến thiên từ thông càng nhanh khi tua máy cao thì biên độ và tần số sóng AC sinh ra càng lớn.",
+      "overlap_group": "CKP_INDUCTIVE"
+    },
+    {
+      "code": "KTV-B4-11",
+      "level": 4,
+      "source_number": 11,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Trên máy phát điện xoay chiều ô tô, chân tín hiệu \"L\" (Lamp hoặc Ignition) trên giắc cắm tiết chế có chức năng chính là gì?",
+      "options": {
+        "A": "Cấp dòng kích từ ban đầu cho cuộn rotor và điều khiển đèn báo sạc trên táp-lô.",
+        "B": "Truyền tín hiệu tần số tải điện về ECU động cơ.",
+        "C": "Điều chỉnh điện áp sạc tăng vọt lên 16V khi bình ắc-quy cạn kiệt.",
+        "D": "Kết nối trực tiếp với cọc dương (+) ắc-quy qua cầu chì công suất lớn."
+      },
+      "correct_answer": "A",
+      "explanation": "Chân L thắp sáng đèn báo sạc khi bật khóa điện ON (chưa nổ máy) và tắt đi khi máy phát tự sinh dòng điện đủ lớn.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-12",
+      "level": 4,
+      "source_number": 12,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Vai trò của cuộn hút (Pull-in coil) và cuộn giữ (Hold-in coil) trong rơ-le khởi động (Solenoid) của mô-tơ đề là gì?",
+      "options": {
+        "A": "Cuộn hút kéo bánh răng Bendix khớp vào vành răng bánh đà rồi tự ngắt sau khi đóng tiếp điểm chính, cuộn giữ duy trì vị trí đó.",
+        "B": "Cả hai cuộn hoạt động song song liên tục suốt quá trình đề máy cho đến khi nhả chìa khóa.",
+        "C": "Cuộn hút dùng để giảm tốc độ quay của mô-tơ chính khi bánh đà quay nhanh.",
+        "D": "Cuộn giữ dùng để đẩy bánh răng Bendix ra khỏi vành răng khi nhả chìa khóa."
+      },
+      "correct_answer": "A",
+      "explanation": "Cuộn hút có dòng lớn giúp đẩy cơ cấu Bendix nhanh, sau khi tiếp điểm chính đóng thông mạch thì hai đầu cuộn hút bị chập áp và cuộn giữ làm nhiệm vụ giữ lõi van.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-13",
+      "level": 4,
+      "source_number": 13,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Theo tiêu chuẩn OBD-II, mã lỗi P0300 thuộc nhóm hệ thống nào và mô tả ý nghĩa chính xác là gì?",
+      "options": {
+        "A": "Nhóm P (Powertrain) - Lỗi bỏ lửa ngẫu nhiên hoặc đa xi-lanh (Random/Multiple Cylinder Misfire).",
+        "B": "Nhóm B (Body) - Lỗi hệ thống túi khí an toàn và dây đai.",
+        "C": "Nhóm C (Chassis) - Lỗi cảm biến tốc độ bánh xe ABS.",
+        "D": "Nhóm P (Powertrain) - Lỗi áp suất dầu hộp số tự động quá thấp."
+      },
+      "correct_answer": "A",
+      "explanation": "P là Powertrain (Động cơ và Truyền động), số 0 là mã tiêu chuẩn SAE, 300 là hiện tượng bỏ lửa không chỉ định rõ xi-lanh nào cụ thể.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B4-14",
+      "level": 4,
+      "source_number": 14,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": null,
+      "question": "Khi đọc dữ liệu động (Live Data) trên máy chẩn đoán, tổng giá trị Short Term Fuel Trim (STFT) và Long Term Fuel Trim (LTFT) âm sâu (ví dụ: -20% hoặc lớn hơn), hiện tượng này thường chỉ ra điều gì?",
+      "options": {
+        "A": "Động cơ đang bị thiếu nhiên liệu (hòa khí quá nghèo).",
+        "B": "Động cơ đang thừa nhiên liệu (hòa khí quá đậm), ví dụ do kim phun rò rỉ hoặc lọc gió bị tắc.",
+        "C": "Cảm biến nhiệt độ nước làm mát đang báo sai (kẹt ở 0°C).",
+        "D": "Mạng CAN-bus bị lỗi đồng bộ bit."
+      },
+      "correct_answer": "B",
+      "explanation": "Khi Fuel Trim âm sâu, ECU đang liên tục cắt giảm thời gian phun xăng xuống vì phát hiện hàm lượng oxy trong khí xả quá ít (hòa khí quá đậm).",
+      "overlap_group": "FUEL_TRIM_STFT"
+    },
+    {
+      "code": "KTV-B4-15",
+      "level": 4,
+      "source_number": 15,
+      "category_code": "DONG_CO",
+      "section_title": null,
+      "question": "Khi siết bu-lông nắp máy (cylinder head bolts) động cơ, tại sao kỹ thuật viên bắt buộc phải tuân theo thứ tự siết hình xoắn ốc (từ trong ra ngoài hoặc từ giữa ra hai đầu) cùng lực/góc siết quy định?",
+      "options": {
+        "A": "Để lực ép phân bổ đều lên bề mặt gioăng nắp máy, tránh cong vênh thân máy/nắp máy và thủng gioăng.",
+        "B": "Giúp siết nhanh hơn để tiết kiệm thời gian lắp ráp trong xưởng.",
+        "C": "Làm mềm bớt bước ren của bu-lông để dễ tháo ở lần đại tu sau.",
+        "D": "Giảm tỷ số nén của các xi-lanh cạnh nhau."
+      },
+      "correct_answer": "A",
+      "explanation": "Siết từ trong ra ngoài theo đường xoắn ốc giúp ép khí và đẩy đều ứng suất bề mặt, tránh làm biến dạng nắp máy nhôm hoặc vỡ gioăng.",
+      "overlap_group": "CYLINDER_HEAD_TORQUE"
+    },
+    {
+      "code": "KTV-B5-01",
+      "level": 5,
+      "source_number": 1,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "Chẩn đoán chuyên sâu & CAN-Bus",
+      "question": "Khi chẩn đoán mạng CAN-Bus tốc độ cao (High-Speed CAN 500 kbps) bằng đồng hồ vạn năng sau khi đã ngắt cọc âm ắc-quy, giá trị điện trở tiêu chuẩn đo giữa chân CAN-H (pin 6) và CAN-L (pin 14) tại giắc OBD-II là bao nhiêu?",
+      "options": {
+        "A": "Khoảng 60 Ω (do 2 điện trở đầu cuối 120 Ω mắc song song).",
+        "B": "Khoảng 120 Ω (do 2 điện trở đầu cuối 60 Ω mắc nối tiếp).",
+        "C": "Khoảng 240 Ω (do 2 điện trở đầu cuối 120 Ω mắc nối tiếp).",
+        "D": "Vô cực (OL) khi mạch CAN hoàn toàn bình thường."
+      },
+      "correct_answer": "A",
+      "explanation": "Mạng High-Speed CAN tiêu chuẩn dùng 2 điện trở đầu cuối 120 Ω ở hai đầu bus mắc song song, nên điện trở tương đương đo được khi ngắt nguồn là khoảng 60 Ω. Nếu đo ra 120 Ω nghĩa là đứt một nhánh/mất một điện trở đầu cuối.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-02",
+      "level": 5,
+      "source_number": 2,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "Chẩn đoán chuyên sâu & CAN-Bus",
+      "question": "Khi dùng máy hiện sóng (Oscilloscope) kiểm tra cảm biến vị trí trục khuỷu (CKP) loại từ cảm (Inductive) trên động cơ đang nổ máy, dạng sóng tiêu chuẩn quan sát được là gì?",
+      "options": {
+        "A": "Sóng vuông (Digital Square Wave) biên độ cố định 0–5V không đổi theo vòng tua.",
+        "B": "Sóng hình sin xoay chiều (AC Sine Wave) có cả biên độ và tần số đều tăng khi vòng tua tăng, kèm khoảng khuyết răng tham chiếu.",
+        "C": "Đường điện áp một chiều phẳng (DC) giữ nguyên ở mức 12V.",
+        "D": "Sóng răng cưa cố định tần số 50 Hz ở mọi dải tốc độ động cơ."
+      },
+      "correct_answer": "B",
+      "explanation": "Cảm biến CKP loại từ cảm tự phát ra suất điện động xoay chiều hình sin; khi trục khuỷu quay nhanh hơn, cả tần số và biên độ điện áp đều tăng, đồng thời thể hiện rõ vị trí răng khuyết (VD: 60-2) để ECU xác định điểm chết trên.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-03",
+      "level": 5,
+      "source_number": 3,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "Lập trình & Cài đặt hệ thống",
+      "question": "Sau khi thay kim phun mới trên động cơ Diesel Common Rail (CRDi), vì sao KTV Bậc 5 bắt buộc phải nhập mã hiệu chuẩn kim phun (IQA / C2I / IMA Code) vào ECU bằng máy chẩn đoán?",
+      "options": {
+        "A": "Để mở khóa mã chống trộm Immobilizer cho phép khởi động động cơ.",
+        "B": "Để đặt lại mốc thời gian bảo dưỡng dầu động cơ trên bảng đồng hồ táp-lô.",
+        "C": "Để ECU hiệu chỉnh thời gian mở kim theo sai số chế tạo từng cây kim, đảm bảo lưu lượng phun đồng đều giữa các xi-lanh, máy nổ êm và giảm khói/gõ.",
+        "D": "Để nâng áp suất bơm cao áp lên gấp đôi mức thiết kế ban đầu."
+      },
+      "correct_answer": "C",
+      "explanation": "Mỗi kim phun Common Rail có dung sai lưu lượng vi mô ở các mức áp suất khác nhau được mã hóa trên thân kim. Nhập đúng mã kim vào ECU giúp cân bằng lượng phun từng xi-lanh, tránh rung giật không tải, khói đen và tiếng gõ diesel.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-04",
+      "level": 5,
+      "source_number": 4,
+      "category_code": "DONG_CO",
+      "section_title": "Chẩn đoán động cơ hiện đại",
+      "question": "Trên động cơ phun xăng trực tiếp (GDI), khi đọc dữ liệu động (Data Stream) ở chế độ không tải nóng thấy STFT ≈ +18% và LTFT ≈ +16%, nhưng khi tăng ga lên 2.500 vòng/phút cả hai giá trị giảm về gần 0%. Nguyên nhân có khả năng cao nhất là gì?",
+      "options": {
+        "A": "Áp suất bơm xăng cao áp bị yếu khi tải lớn.",
+        "B": "Kim phun bị rò rỉ nhiên liệu liên tục vào xi-lanh.",
+        "C": "Bộ xúc tác khí thải bị tắc nghẽn hoàn toàn.",
+        "D": "Rò rỉ chân không (hút gió lậu sau cảm biến lưu lượng khí nạp MAF) trên đường ống nạp."
+      },
+      "correct_answer": "D",
+      "explanation": "Ở không tải, độ chân không cổ hút cao và lưu lượng khí nhỏ nên lượng gió lậu chiếm tỷ lệ lớn gây nghèo hòa khí (Fuel Trim dương cao). Khi tăng ga, lưu lượng khí qua MAF lớn dần làm tỷ lệ gió lậu trở nên không đáng kể nên Fuel Trim hồi về gần 0%.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-05",
+      "level": 5,
+      "source_number": 5,
+      "category_code": "DONG_CO",
+      "section_title": "Chẩn đoán động cơ hiện đại",
+      "question": "Khi kiểm tra hiện tượng tụt công suất trên động cơ Diesel tăng áp kèm mã lỗi áp suất tăng áp thấp (P0299), bước đo kiểm chuyên sâu nào giúp khoanh vùng nhanh nguyên nhân giữa rò rỉ đường khí nạp và lỗi điều khiển VGT/Turbo?",
+      "options": {
+        "A": "So sánh áp suất tăng áp (Boost) mục tiêu vs thực tế trên Data Stream, kiểm tra kín đường ống nạp & két Intercooler, đồng thời đo tín hiệu điều khiển và hành trình cần actuator VGT.",
+        "B": "Tháo bỏ ngay bộ lọc hạt DPF rồi thay mới toàn bộ 4 cây kim phun.",
+        "C": "Xả sạch dầu động cơ và thay loại dầu có độ nhớt cao hơn.",
+        "D": "Xóa mã lỗi rồi giao xe chạy thử mà không cần kiểm tra thông số vận hành."
+      },
+      "correct_answer": "A",
+      "explanation": "Khoanh vùng bài bản bắt đầu từ đối chiếu Boost Target vs Actual khi có tải, test kín áp suất/khói đường ống nạp – Intercooler và kích hoạt thử hành trình actuator VGT để tránh thay nhầm turbo tốn kém.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-06",
+      "level": 5,
+      "source_number": 6,
+      "category_code": "DONG_CO",
+      "section_title": "Đại tu tổng thành phức tạp",
+      "question": "Khi đại tu động cơ phun xăng trực tiếp hoặc Common Rail, tại sao bắt buộc phải đo kiểm khe hở dầu cổ trục khuỷu bằng dây nhựa đo khe hở (Plastigauge) hoặc panme kết hợp đồng hồ so đo lỗ thay vì lắp bạc theo cảm tính?",
+      "options": {
+        "A": "Chỉ để ước lượng tổng dung tích dầu cần châm vào cácte.",
+        "B": "Để đảm bảo khe hở màng dầu đúng dung sai nhà sản xuất, tránh tụt áp suất dầu bôi trơn (khe hở quá lớn) hoặc bó/cháy bạc (khe hở quá nhỏ).",
+        "C": "Để tăng tỷ số nén buồng đốt thêm 20%.",
+        "D": "Để thay thế bước kiểm tra độ phẳng mặt nắp quy-lát."
+      },
+      "correct_answer": "B",
+      "explanation": "Màng dầu thủy động lực học ở cổ trục chính và thanh truyền phụ thuộc tuyệt đối vào khe hở dầu (thường khoảng 0,02–0,05 mm). Sai lệch vượt dung sai sẽ gây mất áp dầu khi nóng máy hoặc lột/bó bạc trục khuỷu.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-07",
+      "level": 5,
+      "source_number": 7,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "Lập trình & Hiệu chuẩn hệ thống an toàn",
+      "question": "Sau khi tháo lắp thước lái, chỉnh góc đặt bánh xe hoặc thay cảm biến góc lái (SAS) trên xe trang bị cân bằng điện tử (ESC) và trợ lực lái điện (MDPS/EPS), thao tác bắt buộc trước khi giao xe là gì?",
+      "options": {
+        "A": "Chỉ cần tháo cọc âm ắc-quy 5 phút là hệ thống tự căn chỉnh hoàn toàn.",
+        "B": "Xả gió toàn bộ 4 bánh phanh bằng thiết bị áp suất.",
+        "C": "Hiệu chuẩn điểm 0 cảm biến góc lái (SAS Calibration) và cảm biến mô-men/lực ngang (ASP/G-sensor) bằng máy chẩn đoán rồi chạy thử kiểm tra.",
+        "D": "Thay toàn bộ dầu hộp số tự động để đồng bộ với hệ thống lái."
+      },
+      "correct_answer": "C",
+      "explanation": "Nếu không hiệu chuẩn lại điểm 0 SAS/ASP sau khi chỉnh thước lái hoặc góc đặt bánh xe, hệ thống ESC và MDPS có thể hiểu sai hướng đánh lái, gây báo đèn ESC, nhao lái hoặc kích hoạt phanh cân bằng sai thời điểm.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-08",
+      "level": 5,
+      "source_number": 8,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "Đại tu hộp số tự động",
+      "question": "Trên hộp số tự động ly hợp kép (DCT) hoặc hộp số tự động nhiều cấp (AT), sau khi đại tu hoặc thay bộ ly hợp/thân van thủy lực (Valve Body), vì sao phải thực hiện quy trình học lại giá trị thích nghi (Clutch / Transmission Adaptation Learning)?",
+      "options": {
+        "A": "Để thay đổi tỷ số truyền cơ khí của các bánh răng hành tinh.",
+        "B": "Để vô hiệu hóa chế độ sang số tay (+/-) trên vô lăng.",
+        "C": "Để tăng tốc độ tối đa của xe vượt giới hạn nhà sản xuất.",
+        "D": "Để TCU xác định chính xác điểm tiếp xúc ly hợp và áp suất đóng cắt từng van tuyến tính, giúp chuyển số êm dịu, không giật cục hoặc trượt ly hợp."
+      },
+      "correct_answer": "D",
+      "explanation": "TCU lưu giá trị bù mài mòn cũ của ly hợp và van solenoid. Sau khi thay linh kiện mới có hành trình và ma sát khác, cần reset và thực hiện chu trình học lại để hộp số sang số mượt và bền bỉ.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-09",
+      "level": 5,
+      "source_number": 9,
+      "category_code": "KHUNG_GAM_TRUYEN_LUC",
+      "section_title": "Hiệu chuẩn ADAS",
+      "question": "Khi hiệu chuẩn tĩnh (Static Calibration) camera trước và radar của hệ thống an toàn chủ động (ADAS — phanh khẩn cấp AEB, giữ làn LKA) sau khi thay kính lái hoặc cản trước, điều kiện nào bắt buộc phải đảm bảo?",
+      "options": {
+        "A": "Xe đỗ trên mặt nền phẳng chuẩn, đúng áp suất lốp, không tải bất thường, đặt bảng mục tiêu (target) đúng khoảng cách, độ cao và tâm trục hình học xe theo tài liệu hãng.",
+        "B": "Chỉ cần đặt bảng mục tiêu ước lượng trước đầu xe khoảng 1 mét là đạt.",
+        "C": "Bật đèn pha chiếu xa trực tiếp vào cảm biến radar suốt quá trình hiệu chuẩn.",
+        "D": "Nâng cả 4 bánh xe lên cầu nâng hai trụ cho bánh xe quay tự do khi hiệu chuẩn."
+      },
+      "correct_answer": "A",
+      "explanation": "Sai lệch chỉ 1° ở cảm biến radar/camera sẽ tạo sai số hàng mét ở cự ly 50–100m phía trước. Do đó mặt sàn phẳng, độ cao gầm chuẩn và căn chỉnh tâm bảng target theo đúng Repair Manual là điều kiện tiên quyết.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-10",
+      "level": 5,
+      "source_number": 10,
+      "category_code": "DIEN_CHAN_DOAN",
+      "section_title": "Chẩn đoán pan bệnh liên hoàn",
+      "question": "Khi gặp pan bệnh chập chờn phức tạp (Intermittent Fault) liên quan đồng thời đến điện, thủy lực và cơ khí mà mã lỗi không xuất hiện liên tục, phương pháp chẩn đoán chuyên sâu chuẩn nhất của KTV Bậc 5 là gì?",
+      "options": {
+        "A": "Thay lần lượt các hộp ECU và cảm biến đắt tiền nhất để loại trừ dần.",
+        "B": "Khai thác dữ liệu đóng băng (Freeze Frame), tái hiện đúng điều kiện phát sinh lỗi kết hợp ghi đồ thị dữ liệu (Data Recording) / đo hiện sóng và khoanh vùng theo sơ đồ mạch điện.",
+        "C": "Xóa lỗi nhiều lần cho đến khi đèn báo lỗi không còn sáng trên bảng đồng hồ.",
+        "D": "Chỉ kiểm tra bằng mắt thường mà không cần đối chiếu sơ đồ mạch điện."
+      },
+      "correct_answer": "B",
+      "explanation": "Freeze Frame cho biết chính xác tải, tốc độ, nhiệt độ và điện áp tại khoảnh khắc phát sinh lỗi; kết hợp mô phỏng điều kiện thực tế và ghi sóng/Data Stream giúp bắt trúng gốc rễ pan bệnh chập chờn.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-11",
+      "level": 5,
+      "source_number": 11,
+      "category_code": "AN_TOAN_5S",
+      "section_title": "An toàn điện cao áp Hybrid / EV",
+      "question": "Trước khi thực hiện thao tác sửa chữa liên quan đến hệ thống điện cao áp (cáp màu cam) trên xe Hybrid hoặc xe thuần điện (EV), quy trình an toàn bắt buộc của KTV Bậc 5 là gì?",
+      "options": {
+        "A": "Chỉ cần tắt khóa điện về OFF và tháo cọc ắc-quy 12V là có thể chạm trực tiếp vào cáp cam.",
+        "B": "Đeo găng tay vải mỏng để giữ cảm giác thao tác nhanh và linh hoạt.",
+        "C": "Mang găng tay cách điện cao áp còn hạn kiểm định (đã test rò khí), ngắt giắc bảo dưỡng cao áp (Service Plug), chờ đủ thời gian xả tụ theo tài liệu hãng và đo kiểm xác nhận 0V bằng đồng hồ chuẩn CAT III/IV.",
+        "D": "Dùng tua vít kim loại chạm hai cực cao áp để xả nhanh điện tích tụ điện."
+      },
+      "correct_answer": "C",
+      "explanation": "Hệ thống điện cao áp trên xe Hybrid/EV có điện áp 200V–800V DC đủ gây tử vong. Bắt buộc tuân thủ đầy đủ PPE cách điện, ngắt Service Plug, chờ xả tụ (thường 5–10 phút theo hãng) và xác nhận 0V trước khi thao tác.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-12",
+      "level": 5,
+      "source_number": 12,
+      "category_code": "HVAC",
+      "section_title": "Chẩn đoán điều hòa điện tử",
+      "question": "Trên hệ thống điều hòa tự động dùng lốc nén điều khiển điện tử bằng van đuôi (ECV) không có ly hợp từ, khi khách hàng phản ánh điều hòa lúc mát lúc không, nhóm thông số nào cần đối chiếu đồng thời để kết luận chính xác?",
+      "options": {
+        "A": "Chỉ cần đo điện áp bình ắc-quy ở chế độ tắt máy.",
+        "B": "Chỉ cần kiểm tra tốc độ quạt gió trong khoang lái.",
+        "C": "Chỉ cần xả hết gas lạnh rồi nạp lại mà không cần đo dòng điện van ECV.",
+        "D": "Dòng điện điều khiển van ECV (A/mA), cảm biến áp suất môi chất (APT), nhiệt độ giàn lạnh và áp suất cao/thấp thực tế để phân biệt lỗi điều khiển điện hay hỏng cơ khí lốc/van."
+      },
+      "correct_answer": "D",
+      "explanation": "Nếu ECU đã cấp dòng điều khiển ECV cao (VD ~0,7–0,8A) mà áp suất cao/thấp vẫn không tách biệt, lỗi nằm ở van ECV kẹt hoặc lốc nén mất nén; ngược lại nếu dòng cấp bằng 0A thì phải kiểm tra điều kiện đầu vào (APT, cảm biến nhiệt độ giàn lạnh, lệnh từ hộp A/C).",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-13",
+      "level": 5,
+      "source_number": 13,
+      "category_code": "BAO_DUONG_DUNG_CU",
+      "section_title": "Tra cứu tài liệu kỹ thuật & Đo kiểm",
+      "question": "Khi tra cứu tài liệu sửa chữa tiếng Anh (Repair Manual / EWD) để đo kiểm chân hộp ECU, KTV Bậc 5 cần tuân thủ nguyên tắc nào tại giắc kết nối (Connector)?",
+      "options": {
+        "A": "Xác định đúng góc nhìn giắc (Wire Side hay Terminal Side), dùng que đo mảnh/back-probe đúng chuẩn để không làm nong rộng chân giắc và đo đúng điều kiện (IG ON / Engine Idle / Connector Disconnected).",
+        "B": "Cắm trực tiếp đầu que đo lớn vào mặt trước chân giắc cái để tiếp xúc thật chặt.",
+        "C": "Rạch vỏ dây điện ngẫu nhiên tại nhiều vị trí để chích đo rồi để hở.",
+        "D": "Luôn đo điện trở thông mạch khi hệ thống đang bật khóa điện IG ON và có nguồn 12V."
+      },
+      "correct_answer": "A",
+      "explanation": "Nhầm góc nhìn Wire Side/Terminal Side dẫn đến đo sai chân, còn chọc que to vào mặt trước chân giắc sẽ làm lỏng tiếp xúc (tạo pan bệnh mới về sau). Đo điện trở khi có nguồn sống có thể gây sai số hoặc hỏng đồng hồ/ECU.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-14",
+      "level": 5,
+      "source_number": 14,
+      "category_code": "AN_TOAN_5S",
+      "section_title": "Nghiệm thu chất lượng & Bàn giao",
+      "question": "Trong vai trò nghiệm thu chất lượng cuối cùng trước khi bàn giao một xe vừa đại tu tổng thành hoặc xử lý pan bệnh khó cho Cố vấn dịch vụ, KTV Bậc 5 phải đảm bảo đầy đủ các bước nào?",
+      "options": {
+        "A": "Chỉ cần nổ máy tại chỗ 2 phút, thấy không tắt máy là ký nghiệm thu ngay.",
+        "B": "Kiểm tra rò rỉ dưới gầm & khoang máy, đọc lại toàn bộ hệ thống đảm bảo không còn mã lỗi DTC/Pending, xác nhận thông số vận hành đạt chuẩn khi chạy thử thực tế và ký xác nhận đạt chuẩn.",
+        "C": "Giao thẳng xe cho khách hàng tự chạy thử rồi báo lại nếu phát sinh lỗi.",
+        "D": "Chỉ xóa sạch mã lỗi trong bộ nhớ mà không cần chạy thử kiểm tra lại."
+      },
+      "correct_answer": "B",
+      "explanation": "Nghiệm thu kỹ thuật bài bản của KTV Bậc 5 gồm kiểm tra trực quan (rò rỉ, siết lực, sạch sẽ), chạy thử xác nhận hết triệu chứng, quét lại toàn bộ các hộp đảm bảo không phát sinh mã lỗi mới trước khi bàn giao CVDV.",
+      "overlap_group": null
+    },
+    {
+      "code": "KTV-B5-15",
+      "level": 5,
+      "source_number": 15,
+      "category_code": "BAO_DUONG_DUNG_CU",
+      "section_title": "Quản lý, đào tạo & Tư vấn giải pháp kỹ thuật",
+      "question": "Khi tiếp nhận xe có hư hỏng liên hoàn phức tạp với chi phí sửa chữa lớn, cách phối hợp chuyên nghiệp của KTV Bậc 5 với Cố vấn dịch vụ (CVDV) và nhóm KTV bậc dưới là gì?",
+      "options": {
+        "A": "Tự ý báo giá trực tiếp với khách hàng mà không thông qua CVDV và lệnh sửa chữa.",
+        "B": "Tự làm toàn bộ từ tháo lắp cơ bản đến chẩn đoán mà không phân công hay kèm cặp KTV bậc dưới.",
+        "C": "Phân tích rõ nguyên nhân gốc bằng số liệu đo kiểm, đề xuất phương án sửa chữa tối ưu về kỹ thuật & chi phí qua CVDV, đồng thời phân công và kiểm soát chất lượng cho KTV bậc dưới.",
+        "D": "Đề nghị thay mới toàn bộ cụm tổng thành đắt nhất ngay từ đầu mà không cần chẩn đoán chi tiết."
+      },
+      "correct_answer": "C",
+      "explanation": "KTV Bậc 5 giữ vai trò đầu tàu kỹ thuật: đưa ra chẩn đoán có căn cứ để CVDV tư vấn minh bạch, tối ưu chi phí cho khách hàng, đồng thời đào tạo và giám sát chất lượng tay nghề của KTV Bậc 1–4.",
+      "overlap_group": null
+    }
+  ],
+  "competency_levels": [
+    {
+      "level": 1,
+      "title": "Học việc / Mới ra trường",
+      "experience_range": "6 tháng – 1 năm"
+    },
+    {
+      "level": 2,
+      "title": "Kỹ thuật viên sơ cấp",
+      "experience_range": "> 1 năm – < 3 năm"
+    },
+    {
+      "level": 3,
+      "title": "Kỹ thuật viên trung cấp",
+      "experience_range": "3 năm kinh nghiệm"
+    },
+    {
+      "level": 4,
+      "title": "Kỹ thuật viên chính / Chuyên sâu",
+      "experience_range": "Chuyên sâu"
+    },
+    {
+      "level": 5,
+      "title": "Tổ trưởng / Chuyên gia kỹ thuật",
+      "experience_range": "Chuyên gia / Quản lý tổ"
+    }
+  ],
+  "competency_matrix": [
+    {
+      "order": 1,
+      "criterion": "Kiến thức chuyên môn",
+      "descriptions_by_level": {
+        "1": "Nắm nền tảng cấu tạo ô tô, nguyên lý cơ bản; hiểu thuật ngữ và quy trình an toàn xưởng.",
+        "2": "Hiểu rõ hệ thống gầm, phanh, lái, bảo dưỡng định kỳ; đọc được tài liệu sửa chữa cơ bản.",
+        "3": "Đọc hiểu sơ đồ mạch điện và tài liệu kỹ thuật; hiểu mối liên hệ giữa phần cơ khí và hệ thống điều khiển điện tử; biết cách tra cứu tài liệu kỹ thuật của hãng để làm việc thay vì làm theo thói quen.",
+        "4": "Nắm sâu điện – điện tử ô tô, động cơ, hộp số, hệ thống điều khiển; đọc tốt sơ đồ mạch điện và mã lỗi.",
+        "5": "Làm chủ toàn diện các hệ thống công nghệ mới (hybrid/xe điện, ADAS); am hiểu tiêu chuẩn chất lượng."
+      }
+    },
+    {
+      "order": 2,
+      "criterion": "Kỹ năng thực hành & sửa chữa",
+      "descriptions_by_level": {
+        "1": "Thực hiện công việc đơn giản dưới sự giám sát (thay dầu, lọc, vệ sinh, dọn dẹp dụng cụ).",
+        "2": "Làm độc lập bảo dưỡng định kỳ, thay thế cụm chi tiết phổ thông đúng quy trình và lực siết.",
+        "3": "Sử dụng máy chẩn đoán đọc/xóa lỗi, sửa chữa được các pan bệnh thông thường (các mã lỗi rõ ràng).",
+        "4": "Chẩn đoán pan bệnh phức tạp, sử dụng thành thạo máy chẩn đoán và thiết bị đo kiểm chuyên dụng (mã lỗi không rõ ràng).",
+        "5": "Xử lý các ca khó, pan lặp lại; kiểm soát chất lượng sửa chữa (QC) và tối ưu thao tác kỹ thuật."
+      }
+    },
+    {
+      "order": 3,
+      "criterion": "Mức độ tự chủ & tiến độ",
+      "descriptions_by_level": {
+        "1": "Cần hướng dẫn chi tiết từng bước; tốc độ chậm, ưu tiên độ chính xác và an toàn.",
+        "2": "Làm chủ công việc thường nhật; ước lượng thời gian tương đối chuẩn và báo cáo kịp thời khi vướng.",
+        "3": "Tự nhận lệnh sửa chữa (RO), tự kiểm tra xe, lên danh sách phụ tùng cần thay thế và hoàn thiện xe đúng thời gian tiêu chuẩn (Flat Rate).",
+        "4": "Tự lập kế hoạch sửa chữa cho xe phức tạp; xử lý phát sinh độc lập, đảm bảo đúng tiến độ cam kết.",
+        "5": "Điều phối nhân sự theo ca/bay sửa chữa; chịu trách nhiệm tiến độ và chất lượng toàn tổ/nhóm."
+      }
+    },
+    {
+      "order": 4,
+      "criterion": "An toàn, 5S & tuân thủ",
+      "descriptions_by_level": {
+        "1": "Tuân thủ nội quy, đồ bảo hộ cơ bản; giữ vệ sinh khu vực làm việc sau khi làm.",
+        "2": "Thực hiện đúng quy trình an toàn điện/nâng hạ; duy trì 5S ổn định và bảo quản dụng cụ tốt.",
+        "3": "Thực hiện đúng quy trình an toàn điện/nâng hạ; duy trì 5S ổn định và bảo quản dụng cụ tốt.",
+        "4": "Làm gương về 5S và an toàn lao động; phát hiện và nhắc nhở các nguy cơ mất an toàn trong xưởng.",
+        "5": "Xây dựng và giám sát kỷ luật an toàn, 5S; kiểm tra định kỳ tình trạng thiết bị, dụng cụ đo."
+      }
+    },
+    {
+      "order": 5,
+      "criterion": "Giao tiếp & phối hợp",
+      "descriptions_by_level": {
+        "1": "Lắng nghe, tiếp thu phản hồi; trao đổi rõ ràng với người hướng dẫn.",
+        "2": "Phối hợp nhịp nhàng với đồng nghiệp và cố vấn dịch vụ; ghi chép phiếu công việc đầy đủ.",
+        "3": "Phối hợp nhịp nhàng với đồng nghiệp và cố vấn dịch vụ; ghi chép phiếu công việc đầy đủ.",
+        "4": "Giải thích rõ ràng tình trạng kỹ thuật cho cố vấn/khách hàng khi cần; hỗ trợ đào tạo bậc dưới.",
+        "5": "Cố vấn kỹ thuật cho tổ và cố vấn dịch vụ; đào tạo, kèm cặp đội ngũ và đề xuất cải tiến quy trình."
+      }
+    }
+  ],
+  "practical_rubric": {
+    "max_total_score": 100,
+    "rating_scale": [
+      {
+        "score": 1,
+        "label": "Yếu",
+        "description": "Cần đào tạo lại"
+      },
+      {
+        "score": 2,
+        "label": "Trung bình",
+        "description": "Làm được nhưng còn chậm/sai sót"
+      },
+      {
+        "score": 3,
+        "label": "Khá",
+        "description": "Đạt chuẩn"
+      },
+      {
+        "score": 4,
+        "label": "Giỏi",
+        "description": "Nhanh, chính xác"
+      },
+      {
+        "score": 5,
+        "label": "Xuất sắc",
+        "description": "Tối ưu, hướng dẫn được người khác"
+      }
+    ],
+    "criteria": [
+      {
+        "order": 1,
+        "group_code": "I",
+        "group_name": "Kiến thức chuyên môn",
+        "group_weight_pct": 20,
+        "name": "Cấu tạo & Nguyên lý",
+        "description": "Hiểu rõ nguyên lý hoạt động của động cơ, gầm, điện, điều hòa.",
+        "weight": 2,
+        "max_score": 10
+      },
+      {
+        "order": 2,
+        "group_code": "I",
+        "group_name": "Kiến thức chuyên môn",
+        "group_weight_pct": 20,
+        "name": "Đọc hiểu tài liệu",
+        "description": "Tra cứu tài liệu sửa chữa (Alldata, GDS, GDS2...), đọc bản vẽ, sơ đồ mạch điện.",
+        "weight": 2,
+        "max_score": 10
+      },
+      {
+        "order": 3,
+        "group_code": "II",
+        "group_name": "Kỹ năng thực hành & Chẩn đoán",
+        "group_weight_pct": 50,
+        "name": "Bảo dưỡng & Tháo lắp",
+        "description": "Thao tác đúng quy trình, đúng lực siết tiêu chuẩn, không làm trầy xước/hư hỏng chi tiết.",
+        "weight": 3,
+        "max_score": 15
+      },
+      {
+        "order": 4,
+        "group_code": "II",
+        "group_name": "Kỹ năng thực hành & Chẩn đoán",
+        "group_weight_pct": 50,
+        "name": "Sử dụng thiết bị",
+        "description": "Thành thạo máy chẩn đoán lỗi, đồng hồ đo điện, thiết bị đo kiểm cơ khí.",
+        "weight": 3,
+        "max_score": 15
+      },
+      {
+        "order": 5,
+        "group_code": "II",
+        "group_name": "Kỹ năng thực hành & Chẩn đoán",
+        "group_weight_pct": 50,
+        "name": "Phân tích & Xử lý lỗi",
+        "description": "Khoanh vùng đúng nguyên nhân hư hỏng, sửa chữa triệt để, không phải làm lại (come-back).",
+        "weight": 4,
+        "max_score": 20
+      },
+      {
+        "order": 6,
+        "group_code": "III",
+        "group_name": "An toàn & Tác phong công nghiệp",
+        "group_weight_pct": 15,
+        "name": "An toàn & 5S",
+        "description": "Tuân thủ bảo hộ lao động, giữ gìn vệ sinh khoang máy, che chắn xe khách hàng cẩn thận.",
+        "weight": 2,
+        "max_score": 10
+      },
+      {
+        "order": 7,
+        "group_code": "III",
+        "group_name": "An toàn & Tác phong công nghiệp",
+        "group_weight_pct": 15,
+        "name": "Quản lý dụng cụ",
+        "description": "Sắp xếp dụng cụ gọn gàng, không làm thất thoát đồ nghề của xưởng.",
+        "weight": 1,
+        "max_score": 5
+      },
+      {
+        "order": 8,
+        "group_code": "IV",
+        "group_name": "Thái độ & Phối hợp nhóm",
+        "group_weight_pct": 15,
+        "name": "Kỷ luật & Tiến độ",
+        "description": "Đảm bảo thời gian giao xe theo lệnh sửa chữa, tuân thủ nội quy xưởng.",
+        "weight": 2,
+        "max_score": 10
+      },
+      {
+        "order": 9,
+        "group_code": "IV",
+        "group_name": "Thái độ & Phối hợp nhóm",
+        "group_weight_pct": 15,
+        "name": "Tinh thần hỗ trợ",
+        "description": "Phối hợp tốt với cố vấn dịch vụ và đồng nghiệp; sẵn sàng chia sẻ kinh nghiệm.",
+        "weight": 1,
+        "max_score": 5
+      }
+    ],
+    "level_conversion_bands": [
+      {
+        "min_score": 0,
+        "max_score": 49,
+        "label": "Không đạt",
+        "suggested_levels": []
+      },
+      {
+        "min_score": 50,
+        "max_score": 64,
+        "label": "Đạt Bậc 1–2",
+        "suggested_levels": [
+          1,
+          2
+        ],
+        "requires_committee_choice": true
+      },
+      {
+        "min_score": 65,
+        "max_score": 79,
+        "label": "Đạt Bậc 3",
+        "suggested_levels": [
+          3
+        ]
+      },
+      {
+        "min_score": 80,
+        "max_score": 89,
+        "label": "Đạt Bậc 4",
+        "suggested_levels": [
+          4
+        ]
+      },
+      {
+        "min_score": 90,
+        "max_score": 100,
+        "label": "Đạt Bậc 5",
+        "suggested_levels": [
+          5
+        ]
+      }
+    ]
+  },
+  "skills_checklist": [
+    {
+      "code": "SK-B1-01",
+      "level": 1,
+      "order": 1,
+      "group": "Bảo dưỡng định kỳ và thay thế cơ bản",
+      "description": "Thay dầu động cơ, lọc dầu, lọc gió, nước làm mát, kiểm tra áp suất lốp và má phanh đúng quy trình",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B1-02",
+      "level": 1,
+      "order": 2,
+      "group": "Sử dụng dụng cụ và thiết bị đo cơ bản",
+      "description": "Thao tác đúng với cờ lê, tua vít, súng siết lực, đồng hồ vạn năng cơ bản và nhận biết mã lỗi sơ bộ trên máy chẩn đoán.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B1-03",
+      "level": 1,
+      "order": 3,
+      "group": "Hiểu cấu tạo xe nền tảng",
+      "description": "Nắm nguyên lý hoạt động cơ bản của động cơ, hệ thống phanh, treo, truyền động và điện thân xe để làm việc chính xác.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B1-04",
+      "level": 1,
+      "order": 4,
+      "group": "Kiểm tra sau thao tác",
+      "description": "Rà soát lại ốc siết, giắc điện, mức chất lỏng và tình trạng rò rỉ trước khi bàn giao bước tiếp theo",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B1-05",
+      "level": 1,
+      "order": 5,
+      "group": "An toàn lao động",
+      "description": "Dùng đồ bảo hộ, kê kích cầu nâng/chân kê đúng chuẩn, ngắt nguồn điện khi thao tác phần điện để tránh chập cháy hoặc tai nạn.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B1-06",
+      "level": 1,
+      "order": 6,
+      "group": "Tuân thủ 5S và quy trình xưởng",
+      "description": "Giữ khu vực làm việc gọn gàng, sắp xếp dụng cụ ngăn nắp và làm việc phối hợp nhịp nhàng trong tổ/đội",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B1-07",
+      "level": 1,
+      "order": 7,
+      "group": "Tỉ mỉ và tiếp thu nhanh",
+      "description": "Ghi chép cẩn thận, hỏi rõ khi chưa chắc chắn và làm đúng hướng dẫn của KTV bậc cao hơn",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B1-08",
+      "level": 1,
+      "order": 8,
+      "group": "Đọc thuật ngữ kỹ thuật cơ bản",
+      "description": "Làm quen dần với ký hiệu, tên linh kiện và tài liệu sửa chữa bằng tiếng Anh chuyên ngành",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B2-01",
+      "level": 2,
+      "order": 1,
+      "group": "Thực hiện bảo dưỡng các cấp",
+      "description": "KTV cần thành thạo quy trình bảo dưỡng cấp 1 và cấp 2 một cách độc lập, đảm bảo đúng tiến độ xưởng",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B2-02",
+      "level": 2,
+      "order": 2,
+      "group": "Kiểm tra hệ thống chất lỏng và lọc",
+      "description": "Bạn phải biết kiểm tra, châm thêm hoặc thay thế chính xác dầu động cơ, dầu hộp số, dầu phanh, nước làm mát và các loại lọc gió, lọc nhiên liệu",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B2-03",
+      "level": 2,
+      "order": 3,
+      "group": "Kiểm tra hệ thống gầm và lốp",
+      "description": "KTV cần đo độ mòn má phanh, kiểm tra áp suất, đảo lốp, cân bằng động và phát hiện các dấu hiệu rò rỉ dưới gầm",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B2-04",
+      "level": 2,
+      "order": 4,
+      "group": "Thao tác thành thạo dụng cụ cầm tay",
+      "description": "Bạn cần dùng đúng cách và đúng lực các dụng cụ cơ bản như cờ lê, mỏ lết, súng hơi và đặc biệt là cần siết lực",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B2-05",
+      "level": 2,
+      "order": 5,
+      "group": "Vận hành thiết bị nâng hạ an toàn",
+      "description": "KTV phải biết cách kê kích và sử dụng cầu nâng hai trụ, bốn trụ đúng điểm tựa kỹ thuật để đảm bảo an toàn tuyệt đối.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B2-06",
+      "level": 2,
+      "order": 6,
+      "group": "Sử dụng thiết bị đo cơ bản",
+      "description": "Bạn cần biết cách đọc thông số trên thước cặp, panme, đồng hồ so và đồng hồ vạn năng (VOM) ở mức độ đo thông mạch, đo điện áp cơ bản",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B2-07",
+      "level": 2,
+      "order": 7,
+      "group": "Tháo lắp các cụm chi tiết ngoài",
+      "description": "KTV có thể tự tháo lắp các bộ phận như cụm phanh, giảm xóc, máy phát điện, máy đề hoặc các chi tiết ngoại thất cơ bản mà không làm hư hại giắc cắm hay ốc vít.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B2-08",
+      "level": 2,
+      "order": 8,
+      "group": "Đọc hiểu tài liệu kỹ thuật",
+      "description": "Bạn cần biết tra cứu thông số lực siết, sơ đồ tháo lắp cơ bản thông qua phần mềm hướng dẫn sửa chữa của hãng hoặc xưởng",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B2-09",
+      "level": 2,
+      "order": 9,
+      "group": "Sử dụng máy chẩn đoán mức cơ bản",
+      "description": "KTV bậc 2 cần biết cách kết nối máy chẩn đoán với cổng OBD-II để đọc lỗi, xóa lỗi cơ bản và reset đèn báo bảo dưỡng định kỳ.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B2-10",
+      "level": 2,
+      "order": 10,
+      "group": "Nhận diện hư hỏng thông thường",
+      "description": "Bạn phải phát hiện được các lỗi phổ biến như ắc quy yếu, cháy bóng đèn, mòn chổi than hoặc rơ lỏng các khớp nối hệ thống lái, hệ thống treo",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B2-11",
+      "level": 2,
+      "order": 11,
+      "group": "Tuân thủ quy tắc 5S và an toàn lao động",
+      "description": "KTV phải giữ gìn khu vực làm việc sạch sẽ, sắp xếp dụng cụ gọn gàng và luôn trang bị đầy đủ đồ bảo hộ",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B2-12",
+      "level": 2,
+      "order": 12,
+      "group": "Bảo vệ tài sản khách hàng",
+      "description": "Bạn cần thực hiện nghiêm túc việc bọc ghế, bọc vô lăng, che chắn tai xe trước khi tiến hành bất kỳ thao tác sửa chữa nào trên xe.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B3-01",
+      "level": 3,
+      "order": 1,
+      "group": "Chẩn đoán & Điện",
+      "description": "Sử dụng thành thạo máy chẩn đoán để đọc/xóa mã lỗi, xem dữ liệu động (Data List) và kích hoạt thử cơ cấu chấp hành.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B3-02",
+      "level": 3,
+      "order": 2,
+      "group": "Chẩn đoán & Điện",
+      "description": "Đọc hiểu sơ đồ mạch điện cơ bản; sử dụng đồng hồ VOM đo kiểm thông mạch, điện áp, sụt áp và điện trở cảm biến.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B3-03",
+      "level": 3,
+      "order": 3,
+      "group": "Chẩn đoán & Điện",
+      "description": "Xử lý được các lỗi điện thân xe thông thường (đèn, còi, gạt mưa, lên xuống kính, khóa cửa, máy phát, củ đề).",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B3-04",
+      "level": 3,
+      "order": 4,
+      "group": "Động cơ",
+      "description": "Kiểm tra và xử lý các pan bệnh phổ biến (bỏ máy, hao xăng/dầu, quá nhiệt, khó nổ, rò rỉ dầu/nước làm mát).",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B3-05",
+      "level": 3,
+      "order": 5,
+      "group": "Động cơ",
+      "description": "Tháo lắp, căn chỉnh chuẩn xác các bộ phận ngoại vi và cơ cấu phối khí (thay dây curoa/xích cam, bơm nước, kim phun, bugi, bướm ga).",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B3-06",
+      "level": 3,
+      "order": 6,
+      "group": "Động cơ",
+      "description": "Đo kiểm áp suất buồng đốt, áp suất nhiên liệu, áp suất dầu bôi trơn.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B3-07",
+      "level": 3,
+      "order": 7,
+      "group": "Khung gầm & Truyền lực",
+      "description": "Bắt bệnh và thay thế các chi tiết hệ thống treo, lái (rotuyn, càng A, giảm xóc, thước lái, bi moay-ơ).",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B3-08",
+      "level": 3,
+      "order": 8,
+      "group": "Khung gầm & Truyền lực",
+      "description": "Đại tu/thay thế cụm ly hợp (côn) số sàn, thay dầu và lọc dầu hộp số tự động đúng quy trình chuẩn.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B3-09",
+      "level": 3,
+      "order": 9,
+      "group": "Khung gầm & Truyền lực",
+      "description": "Xử lý triệt để các lỗi hệ thống phanh (thay má/đĩa phanh, xả gió, vệ sinh bảo dưỡng cùm phanh, thay cảm biến tốc độ bánh xe ABS).",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B3-10",
+      "level": 3,
+      "order": 10,
+      "group": "Điều hòa (HVAC)",
+      "description": "Sử dụng đồng hồ đo áp suất gas, máy thu hồi/nạp gas tự động đúng tiêu chuẩn.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B3-11",
+      "level": 3,
+      "order": 11,
+      "group": "Điều hòa (HVAC)",
+      "description": "Kiểm tra rò rỉ hệ thống lạnh, thay thế lốc lạnh, dàn nóng, van tiết lưu, lọc gió điều hòa.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B4-01",
+      "level": 4,
+      "order": 1,
+      "group": "Kỹ năng chẩn đoán và đọc hiểu tài liệu chuyên sâu",
+      "description": "Sử dụng thành thạo thiết bị chẩn đoán. KTV phải khai thác tốt máy chẩn đoán đa năng và chuyên hãng (OBD-II) để đọc lỗi, phân tích dữ liệu động (Data List), kích hoạt thử cơ cấu chấp hành và cài đặt cơ bản",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B4-02",
+      "level": 4,
+      "order": 2,
+      "group": "Kỹ năng chẩn đoán và đọc hiểu tài liệu chuyên sâu",
+      "description": "Đọc hiểu tài liệu kỹ thuật và sơ đồ mạch điện. Bạn cần tra cứu nhanh cẩm nang sửa chữa (Workshop Manual) của hãng và đọc thông thạo sơ đồ mạch điện để khoanh vùng hư hỏng chính xác",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B4-03",
+      "level": 4,
+      "order": 3,
+      "group": "Kỹ năng chẩn đoán và đọc hiểu tài liệu chuyên sâu",
+      "description": "Phân tích nguyên nhân gốc rễ. Thay vì chỉ thay thế phụ tùng theo cảm tính, KTV bậc 4 phải đo kiểm bằng đồng hồ vạn năng, máy đo xung (Oscilloscope) và đồng hồ đo áp suất để kết luận đúng nguyên nhân gây lỗi",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B4-04",
+      "level": 4,
+      "order": 4,
+      "group": "Kỹ năng thực hành sửa chữa chuyên sâu theo hệ thống",
+      "description": "Hệ thống Động cơ. Thực hiện thành thạo việc tháo lắp, đo kiểm độ mòn chi tiết và đại tu các cụm cơ khí chính như trục khuỷu, thanh truyền, piston. Bạn cũng phải đặt cam, cân chỉnh bơm cao áp và vòi phun đạt chuẩn kỹ thuật của nhà sản xuất",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B4-05",
+      "level": 4,
+      "order": 5,
+      "group": "Kỹ năng thực hành sửa chữa chuyên sâu theo hệ thống",
+      "description": "Hệ thống Điện – Điện tử. KTV cần kiểm tra, đánh giá và khắc phục được các hư hỏng phức tạp trên hệ thống điều khiển động cơ, hệ thống nạp – khởi động, điều hòa không khí và mạng giao tiếp CAN trên xe",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B4-06",
+      "level": 4,
+      "order": 6,
+      "group": "Kỹ năng thực hành sửa chữa chuyên sâu theo hệ thống",
+      "description": "Hệ thống Khung – Gầm – Truyền lực. Thực hiện chính xác việc sửa chữa lớn hộp số (số sàn và các hạng mục cơ bản của số tự động), hệ thống lái trợ lực, hệ thống treo và phanh ABS/ESP",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B4-07",
+      "level": 4,
+      "order": 7,
+      "group": "Kỹ năng sử dụng dụng cụ và gia công cơ khí bổ trợ",
+      "description": "Thao tác chuẩn xác với dụng cụ đo kiểm. KTV phải sử dụng thành thạo thước cặp, panme, đồng hồ so để đo khe hở lắp ghép và dùng cần siết lực đúng mô-men xoắn quy định",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B4-08",
+      "level": 4,
+      "order": 8,
+      "group": "Kỹ năng sử dụng dụng cụ và gia công cơ khí bổ trợ",
+      "description": "Gia công nguội và cơ khí cơ bản. Trong các tình huống phục hồi chi tiết, người thợ bậc 4 cần biết khoan, mài, taro ren hoặc hàn các mối hàn đơn giản đảm bảo độ bền kỹ thuật",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B4-09",
+      "level": 4,
+      "order": 9,
+      "group": "Kỹ năng tổ chức công việc và quản lý chất lượng",
+      "description": "Lập quy trình sửa chữa. KTV tự chủ lập kế hoạch, dự trù vật tư phụ tùng và sắp xếp trình tự tháo lắp tối ưu cho từng đầu việc được giao.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B4-10",
+      "level": 4,
+      "order": 10,
+      "group": "Kỹ năng tổ chức công việc và quản lý chất lượng",
+      "description": "Kiểm tra chất lượng và hướng dẫn thợ bậc dưới. Bạn chịu trách nhiệm nghiệm thu kỹ thuật sau sửa chữa, đảm bảo an toàn lao động tuyệt đối và có khả năng kèm cặp, hướng dẫn KTV bậc 1–3 thực hiện các thao tác bảo dưỡng định kỳ.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B5-01",
+      "level": 5,
+      "order": 1,
+      "group": "Chẩn đoán và xử lý pan bệnh chuyên sâu",
+      "description": "Sử dụng thành thạo thiết bị chẩn đoán. KTV phải khai thác tối đa các máy chẩn đoán chuyên hãng, máy đo xung (Oscilloscope) và đồng hồ vạn năng để phân tích dữ liệu động (Data List) chính xác",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B5-02",
+      "level": 5,
+      "order": 2,
+      "group": "Chẩn đoán và xử lý pan bệnh chuyên sâu",
+      "description": "Khoanh vùng và xử lý lỗi phức tạp. Bạn cần có khả năng tìm ra nguyên nhân gốc rễ của các hư hỏng liên hoàn giữa cơ khí, thủy lực và điều khiển điện tử mà các bậc thợ thấp hơn không giải quyết được.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B5-03",
+      "level": 5,
+      "order": 3,
+      "group": "Chẩn đoán và xử lý pan bệnh chuyên sâu",
+      "description": "Lập trình và cài đặt hệ thống. KTV phải thực hiện thành thạo việc cài đặt mã kim phun, lập trình chìa khóa, reset hộp điều khiển (ECU) và hiệu chuẩn (Calibration) các hệ thống an toàn chủ động (ADAS).",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B5-04",
+      "level": 5,
+      "order": 4,
+      "group": "Đọc hiểu tài liệu và làm chủ công nghệ mới",
+      "description": "Tra cứu tài liệu kỹ thuật bằng tiếng Anh. Bạn bắt buộc phải đọc hiểu thuần thục sơ đồ mạch điện, bản vẽ lắp và hướng dẫn sửa chữa (Repair Manual)",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B5-05",
+      "level": 5,
+      "order": 5,
+      "group": "Đọc hiểu tài liệu và làm chủ công nghệ mới",
+      "description": "Cập nhật công nghệ xe thế hệ mới. KTV cần nắm vững nguyên lý và quy trình sửa chữa an toàn đối với các dòng xe Hybrid, xe thuần điện (EV) và các hệ thống truyền động thông minh.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B5-06",
+      "level": 5,
+      "order": 6,
+      "group": "Đại tu và phục hồi các tổng thành phức tạp",
+      "description": "Sửa chữa hộp số tự động và động cơ hiện đại. KTV phải thực hiện được việc tháo rã, đo kiểm dung sai chi tiết bằng dụng cụ chính xác và đại tu hoàn chỉnh động cơ phun xăng trực tiếp, động cơ dầu Common Rail cũng như hộp số tự động (AT, CVT, DCT).",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B5-07",
+      "level": 5,
+      "order": 7,
+      "group": "Đại tu và phục hồi các tổng thành phức tạp",
+      "description": "Kiểm tra và nghiệm thu chất lượng. Bạn chịu trách nhiệm chạy thử, kiểm tra các thông số kỹ thuật sau sửa chữa và ký xác nhận đạt chuẩn trước khi bàn giao xe cho cố vấn dịch vụ",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B5-08",
+      "level": 5,
+      "order": 8,
+      "group": "Quản lý, đào tạo và đảm bảo an toàn xưởng",
+      "description": "Hướng dẫn và kèm cặp KTV bậc dưới. KTV Bậc 5 có nhiệm vụ đào tạo tay nghề, truyền đạt kinh nghiệm thực tế và phân công công việc hợp lý cho KTV từ Bậc 1 đến Bậc 4.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B5-09",
+      "level": 5,
+      "order": 9,
+      "group": "Quản lý, đào tạo và đảm bảo an toàn xưởng",
+      "description": "Tư vấn giải pháp kỹ thuật. Bạn cần phối hợp trực tiếp với cố vấn dịch vụ để giải thích các hư hỏng phức tạp cho khách hàng và đề xuất phương án sửa chữa tối ưu về chi phí.",
+      "needs_review": false,
+      "clean_note": null
+    },
+    {
+      "code": "SK-B5-10",
+      "level": 5,
+      "order": 10,
+      "group": "Quản lý, đào tạo và đảm bảo an toàn xưởng",
+      "description": "Tuân thủ nghiêm ngặt an toàn lao động. KTV phải làm chủ các quy tắc an toàn điện cao áp, phòng chống cháy nổ và quy trình bảo vệ môi trường trong xưởng dịch vụ",
+      "needs_review": false,
+      "clean_note": null
+    }
+  ],
+  "kpi_config": {
+    "max_score_cap_pct": 120,
+    "zero_target_lower_is_better_rule": {
+      "mode": "PENALTY_PER_INCIDENT",
+      "penalty_pct_per_unit": 50,
+      "min_pct": 0,
+      "note": "Áp dụng khi Kế hoạch = 0 cho chỉ tiêu càng thấp càng tốt (VD: 0 khiếu nại, 0 vi phạm ATLĐ). Thực tế = 0 đạt 100%; Admin có thể chỉnh mức trừ."
+    },
+    "rating_bands": [
+      {
+        "code": "KHONG_DAT",
+        "label": "Không đạt",
+        "min_pct": 0,
+        "max_pct_exclusive": 80,
+        "color": "red"
+      },
+      {
+        "code": "CAN_CAI_THIEN",
+        "label": "Cần cải thiện",
+        "min_pct": 80,
+        "max_pct_exclusive": 95,
+        "color": "amber"
+      },
+      {
+        "code": "DAT",
+        "label": "Đạt",
+        "min_pct": 95,
+        "max_pct_exclusive": 100,
+        "color": "blue"
+      },
+      {
+        "code": "VUOT",
+        "label": "Vượt",
+        "min_pct": 100,
+        "max_pct_exclusive": null,
+        "color": "green"
+      }
+    ],
+    "templates": [
+      {
+        "code": "CVDV",
+        "position_name": "Cố vấn dịch vụ",
+        "source_sheet": "CVDV",
+        "weight_sum": 1,
+        "weight_sum_pct": 100,
+        "has_weight_warning": false,
+        "warning_message": null,
+        "indicators": [
+          {
+            "code": "KPI-CVDV-01",
+            "order": 1,
+            "group": "Doanh thu",
+            "name": "Doanh thu dịch vụ phụ trách",
+            "unit": "đồng",
+            "weight": 0.3,
+            "weight_pct": 30,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-CVDV-02",
+            "order": 2,
+            "group": "Doanh thu",
+            "name": "Doanh thu bình quân/xe",
+            "unit": "đồng/xe",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-CVDV-03",
+            "order": 3,
+            "group": "Sản lượng",
+            "name": "Số lượt xe vào xưởng",
+            "unit": "xe",
+            "weight": 0.15,
+            "weight_pct": 15,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-CVDV-04",
+            "order": 4,
+            "group": "Bán hàng",
+            "name": "Tỷ lệ báo giá được khách duyệt",
+            "unit": "%",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-CVDV-05",
+            "order": 5,
+            "group": "Bán hàng",
+            "name": "Tỷ lệ bán thêm dịch vụ/phụ tùng",
+            "unit": "%",
+            "weight": 0.05,
+            "weight_pct": 5,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-CVDV-06",
+            "order": 6,
+            "group": "Khách hàng",
+            "name": "Tỷ lệ khách quay lại",
+            "unit": "%",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-CVDV-07",
+            "order": 7,
+            "group": "Khách hàng",
+            "name": "Khiếu nại khách hàng",
+            "unit": "vụ",
+            "weight": 0.05,
+            "weight_pct": 5,
+            "direction": "LOWER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-CVDV-08",
+            "order": 8,
+            "group": "Quy trình",
+            "name": "Lệnh sửa chữa/báo giá chính xác",
+            "unit": "%",
+            "weight": 0.05,
+            "weight_pct": 5,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-CVDV-09",
+            "order": 9,
+            "group": "Tiến độ",
+            "name": "Xe giao đúng hẹn",
+            "unit": "%",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          }
+        ]
+      },
+      {
+        "code": "KHO",
+        "position_name": "Kho – Bảo hành",
+        "source_sheet": "KHO",
+        "weight_sum": 1,
+        "weight_sum_pct": 100,
+        "has_weight_warning": false,
+        "warning_message": null,
+        "indicators": [
+          {
+            "code": "KPI-KHO-01",
+            "order": 1,
+            "group": "Doanh thu",
+            "name": "Doanh thu phụ tùng theo kế hoạch xưởng",
+            "unit": "đồng",
+            "weight": 0.2,
+            "weight_pct": 20,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KHO-02",
+            "order": 2,
+            "group": "Đáp ứng dịch vụ",
+            "name": "Tỷ lệ đáp ứng phụ tùng cho lệnh sửa chữa",
+            "unit": "%",
+            "weight": 0.2,
+            "weight_pct": 20,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KHO-03",
+            "order": 3,
+            "group": "Tốc độ",
+            "name": "Thời gian cấp phụ tùng cho KTV sau khi có yêu cầu",
+            "unit": "phút",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "LOWER_IS_BETTER",
+            "unit_note": "Đã sửa đơn vị từ 'xe' (lỗi file gốc) sang 'phút'"
+          },
+          {
+            "code": "KPI-KHO-04",
+            "order": 4,
+            "group": "Chính xác",
+            "name": "Độ chính xác xuất phụ tùng theo lệnh sửa chữa",
+            "unit": "%",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KHO-05",
+            "order": 5,
+            "group": "Tồn kho",
+            "name": "Độ chính xác tồn kho thực tế/sổ sách",
+            "unit": "%",
+            "weight": 0.15,
+            "weight_pct": 15,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KHO-06",
+            "order": 6,
+            "group": "Kiểm soát hàng",
+            "name": "Tỷ lệ hàng chậm luân chuyển/hàng tồn lâu",
+            "unit": "%",
+            "weight": 0.05,
+            "weight_pct": 5,
+            "direction": "LOWER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KHO-07",
+            "order": 7,
+            "group": "Chính hãng",
+            "name": "Tỷ lệ phụ tùng chính hãng đúng quy định",
+            "unit": "%",
+            "weight": 0.05,
+            "weight_pct": 5,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KHO-08",
+            "order": 8,
+            "group": "Hao hụt",
+            "name": "Tỷ lệ hao hụt, mất mát, hư hỏng",
+            "unit": "%",
+            "weight": 0.05,
+            "weight_pct": 5,
+            "direction": "LOWER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KHO-09",
+            "order": 9,
+            "group": "5S / Quản lý",
+            "name": "Sắp xếp, mã hóa, 5S kho",
+            "unit": "%",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          }
+        ]
+      },
+      {
+        "code": "QUAN_DOC",
+        "position_name": "Quản đốc xưởng",
+        "source_sheet": "QUẢN ĐỐC",
+        "weight_sum": 1,
+        "weight_sum_pct": 100,
+        "has_weight_warning": false,
+        "warning_message": null,
+        "indicators": [
+          {
+            "code": "KPI-QUAN_DOC-01",
+            "order": 1,
+            "group": "Doanh thu",
+            "name": "Doanh thu xưởng",
+            "unit": "đồng",
+            "weight": 0.2,
+            "weight_pct": 20,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-QUAN_DOC-02",
+            "order": 2,
+            "group": "Năng suất",
+            "name": "Công suất sử dụng khoang sửa chữa",
+            "unit": "%",
+            "weight": 0.15,
+            "weight_pct": 15,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-QUAN_DOC-03",
+            "order": 3,
+            "group": "Năng suất",
+            "name": "Hiệu suất giờ công KTV",
+            "unit": "%",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-QUAN_DOC-04",
+            "order": 4,
+            "group": "Tiến độ",
+            "name": "Xe giao đúng hẹn",
+            "unit": "%",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-QUAN_DOC-05",
+            "order": 5,
+            "group": "Chất lượng",
+            "name": "Tỷ lệ sửa chữa phải quay lại",
+            "unit": "%",
+            "weight": 0.15,
+            "weight_pct": 15,
+            "direction": "LOWER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-QUAN_DOC-06",
+            "order": 6,
+            "group": "Chất lượng",
+            "name": "Tỷ lệ lỗi kỹ thuật/KCS phát hiện",
+            "unit": "%",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "LOWER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-QUAN_DOC-07",
+            "order": 7,
+            "group": "Nhân sự",
+            "name": "Kỷ luật, 5S, tuân thủ quy trình",
+            "unit": "%",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-QUAN_DOC-08",
+            "order": 8,
+            "group": "Điều hành",
+            "name": "Thời gian xe nằm xưởng",
+            "unit": "giờ",
+            "weight": 0.05,
+            "weight_pct": 5,
+            "direction": "LOWER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-QUAN_DOC-09",
+            "order": 9,
+            "group": "Chi phí",
+            "name": "Kiểm soát vật tư, hao phí, làm lại",
+            "unit": "%",
+            "weight": 0.05,
+            "weight_pct": 5,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          }
+        ]
+      },
+      {
+        "code": "KTV",
+        "position_name": "Kỹ thuật viên",
+        "source_sheet": "KTV",
+        "weight_sum": 1,
+        "weight_sum_pct": 100,
+        "has_weight_warning": false,
+        "warning_message": null,
+        "indicators": [
+          {
+            "code": "KPI-KTV-01",
+            "order": 1,
+            "group": "Năng suất",
+            "name": "Giờ công thực hiện/giờ công có mặt",
+            "unit": "%",
+            "weight": 0.25,
+            "weight_pct": 25,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KTV-02",
+            "order": 2,
+            "group": "Năng suất",
+            "name": "Hoàn thành công việc đúng thời gian",
+            "unit": "%",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KTV-03",
+            "order": 3,
+            "group": "Chất lượng",
+            "name": "Xe sửa đúng ngay lần đầu",
+            "unit": "%",
+            "weight": 0.2,
+            "weight_pct": 20,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KTV-04",
+            "order": 4,
+            "group": "Chất lượng",
+            "name": "Tỷ lệ xe quay lại do lỗi kỹ thuật",
+            "unit": "%",
+            "weight": 0.15,
+            "weight_pct": 15,
+            "direction": "LOWER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KTV-05",
+            "order": 5,
+            "group": "Quy trình",
+            "name": "Tuân thủ quy trình sửa chữa",
+            "unit": "%",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KTV-06",
+            "order": 6,
+            "group": "5S",
+            "name": "5S khu vực làm việc",
+            "unit": "%",
+            "weight": 0.05,
+            "weight_pct": 5,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KTV-07",
+            "order": 7,
+            "group": "An toàn",
+            "name": "Vi phạm an toàn lao động",
+            "unit": "lần",
+            "weight": 0.05,
+            "weight_pct": 5,
+            "direction": "LOWER_IS_BETTER",
+            "unit_note": null
+          },
+          {
+            "code": "KPI-KTV-08",
+            "order": 8,
+            "group": "Kỷ luật",
+            "name": "Đi làm, tác phong, bàn giao công việc",
+            "unit": "%",
+            "weight": 0.1,
+            "weight_pct": 10,
+            "direction": "HIGHER_IS_BETTER",
+            "unit_note": null
+          }
+        ]
+      }
+    ]
+  },
+  "labor_evaluation_regulation": {
+    "title": "Quy định về chấm điểm bình xét, xếp loại lao động đối với nhân viên Dịch vụ",
+    "issued_date": "2020-02-01",
+    "base_score": 100,
+    "scope": "Tất cả nhân viên phòng Dịch vụ",
+    "principles": [
+      "Việc chấm điểm bình xét xếp loại tại phòng Dịch vụ được thực hiện hàng tháng theo nguyên tắc công khai, dân chủ, trung thực, nhằm mục đích đánh giá đúng mức độ hoàn thành nhiệm vụ của mỗi nhân viên, khuyến khích nhân viên xưởng Dịch vụ không ngừng phấn đấu nâng cao chuyên môn nghiệp vụ.",
+      "Xếp loại lao động hàng tháng làm cơ sở để xét thưởng cả năm vào dịp cuối năm và làm cơ sở để xét nâng lương.",
+      "Việc đánh giá kết quả công tác của từng cá nhân trên cơ sở chấm điểm theo thang điểm tiêu chuẩn dưới đây. Kết quả bình xét xếp loại lao động được công khai hàng tháng trên bảng tin của công ty."
+    ],
+    "note_items_3_to_10": "Từ nội dung 3–10 dựa trên quá trình làm việc thực tế để chấm điểm đánh giá.",
+    "fine_note": "Đây là thang điểm để xếp loại lao động hàng tháng, việc cá nhân vi phạm quy chế vẫn áp dụng hình thức phạt tiền theo quy định hiện hành của công ty.",
+    "items": [
+      {
+        "order": 1,
+        "code": "DED-01",
+        "title": "Kiến thức chuyên môn nghiệp vụ, ý thức thực hiện công việc",
+        "max_points": 50,
+        "input_type": "CHECKLIST_REPEATABLE",
+        "sub_items": [
+          {
+            "code": "DED-01-01",
+            "description": "Không kiểm tra xe, hàng hóa vật tư theo đúng quy trình công nghệ",
+            "deduction_points": 5
+          },
+          {
+            "code": "DED-01-02",
+            "description": "Không kiểm tra, bảo dưỡng thiết bị dụng cụ định kỳ",
+            "deduction_points": 5
+          },
+          {
+            "code": "DED-01-03",
+            "description": "Không đảm bảo vệ sinh, an toàn lao động, phòng chống cháy nổ tại nơi làm việc",
+            "deduction_points": 5
+          },
+          {
+            "code": "DED-01-04",
+            "description": "Không có ý thức tiết kiệm vật tư, vật liệu phụ (dầu nhớt, găng tay, giẻ lau…)",
+            "deduction_points": 5
+          },
+          {
+            "code": "DED-01-05",
+            "description": "Không đảm bảo định mức công việc (hoàn thành công việc theo thời gian quy định)",
+            "deduction_points": 5
+          },
+          {
+            "code": "DED-01-06",
+            "description": "Lợi dụng việc công để giải quyết việc riêng",
+            "deduction_points": 5
+          },
+          {
+            "code": "DED-01-07",
+            "description": "Lấy tiền của khách hàng quá quy định cho phép",
+            "deduction_points": 10
+          },
+          {
+            "code": "DED-01-08",
+            "description": "Không hướng dẫn khách hàng chu đáo, có phát ngôn làm khách hàng không hài lòng",
+            "deduction_points": 5
+          },
+          {
+            "code": "DED-01-09",
+            "description": "Khách hàng khiếu nại",
+            "deduction_points": 5
+          }
+        ]
+      },
+      {
+        "order": 2,
+        "code": "DED-02",
+        "title": "Mức độ hoàn thành công việc",
+        "max_points": 15,
+        "input_type": "SINGLE_CHOICE_MUTUALLY_EXCLUSIVE",
+        "options": [
+          {
+            "code": "DED-02-00",
+            "description": "Hoàn thành trên 80% khối lượng công việc (không trừ điểm)",
+            "deduction_points": 0
+          },
+          {
+            "code": "DED-02-01",
+            "description": "Hoàn thành 50 – 80% khối lượng công việc",
+            "deduction_points": 5
+          },
+          {
+            "code": "DED-02-02",
+            "description": "Hoàn thành dưới 50% khối lượng công việc",
+            "deduction_points": 10
+          },
+          {
+            "code": "DED-02-03",
+            "description": "Không hoàn thành khối lượng công việc (dựa vào kết quả trên báo cáo cột mục thời gian thực hiện và kết thúc ngày báo cáo cuối cùng)",
+            "deduction_points": 15
+          }
+        ]
+      },
+      {
+        "order": 3,
+        "code": "DED-03",
+        "title": "Khả năng lập kế hoạch, quản lý thời gian làm việc",
+        "max_points": 2,
+        "input_type": "NUMERIC_DEDUCTION"
+      },
+      {
+        "order": 4,
+        "code": "DED-04",
+        "title": "Tinh thần đoàn kết trong nội bộ và bộ phận khác",
+        "max_points": 2,
+        "input_type": "NUMERIC_DEDUCTION"
+      },
+      {
+        "order": 5,
+        "code": "DED-05",
+        "title": "Kỹ năng giao tiếp, tính hợp tác, hỗ trợ",
+        "max_points": 2,
+        "input_type": "NUMERIC_DEDUCTION"
+      },
+      {
+        "order": 6,
+        "code": "DED-06",
+        "title": "Tính kỷ luật của bản thân trong công việc",
+        "max_points": 2,
+        "input_type": "NUMERIC_DEDUCTION"
+      },
+      {
+        "order": 7,
+        "code": "DED-07",
+        "title": "Tinh thần trách nhiệm, tính chuyên cần, tận tụy với công việc",
+        "max_points": 2,
+        "input_type": "NUMERIC_DEDUCTION"
+      },
+      {
+        "order": 8,
+        "code": "DED-08",
+        "title": "Tinh thần học hỏi và cầu tiến",
+        "max_points": 2,
+        "input_type": "NUMERIC_DEDUCTION"
+      },
+      {
+        "order": 9,
+        "code": "DED-09",
+        "title": "Khả năng làm việc độc lập và theo nhóm",
+        "max_points": 2,
+        "input_type": "NUMERIC_DEDUCTION"
+      },
+      {
+        "order": 10,
+        "code": "DED-10",
+        "title": "Mối quan hệ với cấp trên, đồng nghiệp",
+        "max_points": 6,
+        "input_type": "NUMERIC_DEDUCTION"
+      },
+      {
+        "order": 11,
+        "code": "DED-11",
+        "title": "Tuân thủ nội quy, quy định công ty",
+        "max_points": 15,
+        "input_type": "CHECKLIST_REPEATABLE",
+        "sub_items": [
+          {
+            "code": "DED-11-01",
+            "description": "Nghỉ trên 01 buổi",
+            "deduction_points": 3
+          },
+          {
+            "code": "DED-11-02",
+            "description": "Đi muộn, về sớm không có lý do",
+            "deduction_points": 3
+          },
+          {
+            "code": "DED-11-03",
+            "description": "Đi muộn, về sớm có lý do quá 3 lần/tháng",
+            "deduction_points": 3
+          },
+          {
+            "code": "DED-11-04",
+            "description": "Vi phạm lỗi trong Nội quy, quy chế lao động",
+            "deduction_points": 6
+          }
+        ]
+      }
+    ],
+    "rating_bands": [
+      {
+        "code": "TOT",
+        "label": "Loại Tốt",
+        "min_score": 90,
+        "max_score": 100
+      },
+      {
+        "code": "KHA",
+        "label": "Loại Khá",
+        "min_score": 80,
+        "max_score": 89
+      },
+      {
+        "code": "TRUNG_BINH",
+        "label": "Loại Trung bình",
+        "min_score": 70,
+        "max_score": 79
+      },
+      {
+        "code": "YEU",
+        "label": "Loại Yếu",
+        "min_score": 0,
+        "max_score": 69
+      }
+    ],
+    "approval_workflow": [
+      {
+        "step": 1,
+        "status": "SELF_SUBMITTED",
+        "actor": "Cá nhân / Nhân viên",
+        "description": "Từng cá nhân tự đánh giá phân loại, xác nhận và gửi Trưởng phòng Dịch vụ."
+      },
+      {
+        "step": 2,
+        "status": "MANAGER_REVIEWED",
+        "actor": "Trưởng phòng Dịch vụ / Quản đốc",
+        "description": "Tổ chức xét duyệt, đánh giá lại trên cơ sở thực hiện công việc thực tế của từng nhân viên."
+      },
+      {
+        "step": 3,
+        "status": "HR_APPROVED",
+        "actor": "P. TCHC / Ban Giám đốc",
+        "description": "Tổng hợp kết quả xếp loại tháng và trình Ban Giám đốc phê duyệt."
+      },
+      {
+        "step": 4,
+        "status": "PUBLISHED",
+        "actor": "Hệ thống / Bảng tin nội bộ",
+        "description": "Công bố công khai trên bảng tin nội bộ và khóa phiếu."
+      }
+    ]
+  },
+  "bonus_policy": {
+    "title": "Mức quy định thưởng doanh số tháng",
+    "pool_rate": 0.15,
+    "pool_rate_note": "Quỹ thưởng trích 15% trên phần doanh số vượt chỉ tiêu tháng (cấu hình được).",
+    "kpi_deduction_note": "Tỷ lệ tính thưởng là tỷ lệ tối đa, giảm trừ theo điểm KPI đánh giá cuối tháng của Phòng Dịch vụ.",
+    "default_kpi_deduction_mode": "PROPORTIONAL_CAP_100",
+    "default_technician_split_mode": "LEVEL_GTE_3_HARD",
+    "year_end_fund_carryover_from_kpi_deduction": true,
+    "primary_revenue": {
+      "label": "Doanh số chính (không bao gồm xe tai nạn)",
+      "summary_blocks_source": [
+        {
+          "block": "QUAN_LY",
+          "label": "Quản lý",
+          "rate": 0.35
+        },
+        {
+          "block": "VAN_PHONG",
+          "label": "Văn phòng",
+          "rate": 0.15
+        },
+        {
+          "block": "KY_THUAT",
+          "label": "Kỹ thuật",
+          "rate": 0.45
+        },
+        {
+          "block": "QUY_CUOI_NAM",
+          "label": "Quỹ cuối năm",
+          "rate": 0.05
+        }
+      ],
+      "detail_allocations_active": [
+        {
+          "code": "PTGD",
+          "block": "QUAN_LY",
+          "label": "P. Tổng Giám đốc",
+          "rate": 0.13,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "GDDV",
+          "block": "QUAN_LY",
+          "label": "Giám đốc Dịch vụ",
+          "rate": 0.12,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "PPDV",
+          "block": "QUAN_LY",
+          "label": "Phó phòng Dịch vụ",
+          "rate": 0.1,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "KTQ",
+          "block": "VAN_PHONG",
+          "label": "Kế toán – Quỹ",
+          "rate": 0.05,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "KHO",
+          "block": "VAN_PHONG",
+          "label": "Kho",
+          "rate": 0.05,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "CSKH",
+          "block": "VAN_PHONG",
+          "label": "Chăm sóc khách hàng",
+          "rate": 0.05,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "QUAN_DOC",
+          "block": "KY_THUAT",
+          "label": "Quản đốc xưởng",
+          "rate": 0.15,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "KTV_SENIOR",
+          "block": "KY_THUAT",
+          "label": "Khối KTV – Tay nghề cứng (cấp độ ≥ 3)",
+          "rate": 0.18,
+          "split_mode": "BY_TECH_LEVEL_AND_HEADCOUNT",
+          "source_label": "cấp độ > 3"
+        },
+        {
+          "code": "KTV_JUNIOR",
+          "block": "KY_THUAT",
+          "label": "Khối KTV – Cấp độ < 3 (Bậc 1–2)",
+          "rate": 0.1,
+          "split_mode": "BY_TECH_LEVEL_AND_HEADCOUNT",
+          "source_label": "cấp độ < 3"
+        },
+        {
+          "code": "QUY_CUOI_NAM",
+          "block": "QUY_CUOI_NAM",
+          "label": "Quỹ cuối năm (điều chỉnh tăng/giảm theo quân số – khen thưởng động viên)",
+          "rate": 0.07,
+          "split_mode": "FUND"
+        }
+      ]
+    },
+    "secondary_revenue": {
+      "label": "Doanh số phụ (xe tai nạn)",
+      "summary_blocks_source": [
+        {
+          "block": "QUAN_LY",
+          "label": "Quản lý",
+          "rate": 0.32
+        },
+        {
+          "block": "VAN_PHONG",
+          "label": "Văn phòng",
+          "rate": 0.11
+        },
+        {
+          "block": "KY_THUAT",
+          "label": "Kỹ thuật",
+          "rate": 0.24
+        },
+        {
+          "block": "QUY_CUOI_NAM",
+          "label": "Quỹ cuối năm",
+          "rate": 0.33
+        }
+      ],
+      "detail_allocations_active": [
+        {
+          "code": "PTGD",
+          "block": "QUAN_LY",
+          "label": "P. Tổng Giám đốc",
+          "rate": 0.12,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "GDDV",
+          "block": "QUAN_LY",
+          "label": "Giám đốc Dịch vụ",
+          "rate": 0.1,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "PPDV",
+          "block": "QUAN_LY",
+          "label": "Phó phòng Dịch vụ",
+          "rate": 0.1,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "KTQ",
+          "block": "VAN_PHONG",
+          "label": "Kế toán – Quỹ",
+          "rate": 0.03,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "KHO",
+          "block": "VAN_PHONG",
+          "label": "Kho",
+          "rate": 0.05,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "CSKH",
+          "block": "VAN_PHONG",
+          "label": "Chăm sóc khách hàng",
+          "rate": 0.03,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "QUAN_DOC",
+          "block": "KY_THUAT",
+          "label": "Quản đốc xưởng",
+          "rate": 0.1,
+          "split_mode": "BY_ROLE"
+        },
+        {
+          "code": "KTV_SENIOR",
+          "block": "KY_THUAT",
+          "label": "Khối KTV – Tay nghề cứng (cấp độ ≥ 3)",
+          "rate": 0.1,
+          "split_mode": "BY_TECH_LEVEL_AND_HEADCOUNT",
+          "source_label": "cấp độ > 3"
+        },
+        {
+          "code": "KTV_JUNIOR",
+          "block": "KY_THUAT",
+          "label": "Khối KTV – Cấp độ < 3 (Bậc 1–2)",
+          "rate": 0.04,
+          "split_mode": "BY_TECH_LEVEL_AND_HEADCOUNT",
+          "source_label": "cấp độ < 3"
+        },
+        {
+          "code": "QUY_CUOI_NAM",
+          "block": "QUY_CUOI_NAM",
+          "label": "Quỹ cuối năm (điều chỉnh tăng/giảm theo quân số – khen thưởng động viên)",
+          "rate": 0.33,
+          "split_mode": "FUND"
+        }
+      ]
+    },
+    "discrepancy_warnings": []
+  },
+  "job_descriptions": [
+    {
+      "code": "KHO",
+      "title": "Kho – Bảo hành",
+      "duties": [
+        "Nhận yêu cầu xuất phụ tùng từ CVDV, sau đó xuất phụ tùng cho các nhóm kỹ thuật viên hoặc nhân viên liên quan theo quy trình nhập xuất phụ tùng.",
+        "Nhận phụ tùng từ khi hàng về, kiểm tra kỹ mã phụ tùng, số lượng, chất lượng trước khi lưu kho. Lưu giữ phụ tùng nhận được vào đúng vị trí quy định để tiện cho việc kiểm tra, cấp phát.",
+        "Cập nhật thông tin của phụ tùng mới và vị trí của nó vào trong hệ thống máy tính và kệ để đồ.",
+        "Quản lý kho",
+        "Kết hợp hỗ trợ cố vấn dịch vụ làm báo giá khi có nhiều đơn sửa chữa, và hỗ trợ kỹ thuật phù hợp với tay nghề",
+        "Kết hợp với Nhân viên phụ tùng và các nhân viên khác thực hiện các đợt kiểm kê phụ tùng, phụ kiện theo quy định của công ty, báo cáo lên cho các phòng ban liên quan.",
+        "Giữ gìn kho phụ tùng luôn sạch sẽ, trật tự, ngăn nắp.",
+        "Tắt mọi thiết bị điện ở những khu vực phụ trách sau giờ làm việc.",
+        "Học tập nâng cao trình độ nghiệp vụ.",
+        "Thực hiện nghiêm chỉnh mọi nội quy, quy chế của công ty.",
+        "Thực hiện công việc tiếp nhận khách hàng bảo hành – báo cáo kỹ thuật – xử lý hồ sơ bảo hành – thực hiện hoàn thiện bảo hành"
+      ]
+    },
+    {
+      "code": "GDDV",
+      "title": "Giám đốc Dịch vụ",
+      "duties": [
+        "Thiết lập một cơ cấu tổ chức tốt nhất cho phòng dịch vụ để đảm bảo số lượng nhân viên tối thiểu đồng thời phát huy tối đa cơ cấu này.",
+        "Xây dựng một đội ngũ nhân viên làm việc có hiệu quả và nhiệt tình cao qua việc thiết lập chương trình đào tạo và phát triển nhân lực cho tất cả nhân viên phòng dịch vụ.",
+        "Chỉ đạo thực hiện việc sắp xếp giúp tổ chức trạm dịch vụ tốt hơn để tăng hiệu suất và mức độ an toàn.",
+        "Nâng cao nhận thức về môi trường đối với toàn bộ nhân viên phòng dịch vụ. Chỉ đạo thực hiện các vấn đề về môi trường theo tiêu chuẩn của hãng và chính sách của chính quyền sở tại.",
+        "Lập kế hoạch và cân nhắc kỹ lưỡng cơ sở vật chất để đáp ứng mong đợi của khách hàng và nhân viên. Đảm bảo các dụng cụ, thiết bị luôn đầy đủ và lưu giữ ngăn nắp.",
+        "Chỉ đạo việc thu thập các thông tin kỹ thuật, xác định rõ các vấn đề nảy sinh đối với sản phẩm của hãng trong các hoạt động dịch vụ hàng ngày tại trạm dịch vụ, sau đó gửi báo cáo chi tiết cho HTC để có các biện pháp giải quyết nhanh chóng.",
+        "Chỉ đạo việc thực hiện quy trình dịch vụ 6 bước, đảm bảo hoạt động dịch vụ trôi chảy và hiệu quả.",
+        "Chỉ đạo việc thực hiện các hoạt động phụ tùng một cách hiệu quả nhằm cung cấp phụ tùng đầy đủ, tăng mức lợi nhuận và khả năng mở rộng cơ hội bán hàng.",
+        "Phối hợp đồng bộ dịch vụ và phụ tùng nhằm rút ngắn thời gian chờ việc của kỹ thuật viên, tăng hiệu suất hoạt động của trạm dịch vụ và phòng phụ tùng, mang lại sự thoải mái và hài lòng cho khách cũng như tăng mức lợi nhuận của công ty.",
+        "Thực hiện việc marketing dịch vụ và phụ tùng, mang tới cho khách hàng sự nhanh chóng, lịch sự, thuận tiện và duy trì khách hàng.",
+        "Chỉ đạo việc quản lý các hoạt động kinh doanh sau bán hàng ở công ty qua việc ghi chép và giám sát các kết quả hoạt động kinh doanh, qua đó có được những hướng đi đúng đắn dựa trên những số liệu thực tế này.",
+        "Chỉ đạo việc thực hiện giao xe mới cho khách hàng. Duy trì tiêu chuẩn chất lượng của hãng và giao xe cho khách hàng trong tình trạng hoàn hảo."
+      ]
+    },
+    {
+      "code": "CVDV",
+      "title": "Cố vấn Dịch vụ",
+      "duties": [
+        "Thực hiện tốt quy trình dịch vụ 6 bước của Hyundai",
+        "Xử lý các công việc bảo hiểm theo quy trình thống nhất với công ty bảo hiểm.",
+        "Phối hợp tổ chức thực hiện các hoạt động marketing dịch vụ.",
+        "Phối hợp chặt chẽ với bộ phận phụ tùng để hoàn thành tốt công việc.",
+        "Phối hợp thực hiện quy trình PDS và giao xe mới.",
+        "Thực hiện công việc cải thiện và một số công việc khác theo chỉ đạo của Trưởng phòng dịch vụ.",
+        "Thực hiện nghiêm chỉnh mọi nội quy, quy chế của công ty.",
+        "Học tập và nâng cao trình độ nghiệp vụ."
+      ],
+      "process_steps": {
+        "title": "Quy trình dịch vụ 6 bước của Hyundai",
+        "steps": [
+          {
+            "step": 1,
+            "title": "Nhắc bảo dưỡng và đặt hẹn",
+            "description": "Thúc đẩy việc nhắc bảo dưỡng và hệ thống hẹn với khách hàng."
+          },
+          {
+            "step": 2,
+            "title": "Chuẩn bị hẹn",
+            "description": "Hoàn thành sự chuẩn bị cho việc tiếp khách hàng và xe."
+          },
+          {
+            "step": 3,
+            "title": "Tiếp nhận và tư vấn",
+            "description": "Thu thập thông tin khách hàng và xe, kiểm tra xe cùng khách hàng, xác định rõ yêu cầu sửa chữa và các thông tin liên quan. Tạo báo giá, giải thích, xác nhận sự đồng ý của khách hàng và tạo phiếu yêu cầu sửa chữa."
+          },
+          {
+            "step": 4,
+            "title": "Theo dõi quá trình sửa chữa",
+            "description": "Chuyển yêu cầu công việc cho quản đốc, phối hợp tổ chức sản xuất, theo dõi tiến độ công việc, chất lượng sửa chữa và xử lý các vấn đề phát sinh."
+          },
+          {
+            "step": 5,
+            "title": "Giao xe sau khi hoàn thiện",
+            "description": "Hoàn thiện các thủ tục giấy tờ, giải thích và tư vấn các vấn đề liên quan sau đó giao xe cho khách hàng."
+          },
+          {
+            "step": 6,
+            "title": "Theo dõi sau sửa chữa",
+            "description": "Chuẩn bị các thông tin cần thiết, liên hệ với khách hàng để khuyến khích và thu thập các thông tin phản hồi. Tổng hợp và báo cáo cho Tổ trưởng Cố vấn dịch vụ."
+          }
+        ]
+      }
+    },
+    {
+      "code": "QUAN_DOC",
+      "title": "Quản đốc xưởng",
+      "duties": [
+        "Tiếp nhận các phiếu yêu cầu sửa chữa từ cố vấn dịch vụ, phân công công việc cho các nhóm kỹ thuật viên phụ trách.",
+        "Nâng cao trình độ của kỹ thuật viên thông qua các khóa đào tạo nội bộ và các khóa đào tạo tại HTC",
+        "Tổ chức sản xuất hợp lý đảm bảo chất lượng và tiến độ công việc.",
+        "Đảm bảo các tiêu chuẩn về môi trường và an toàn lao động.",
+        "Phối hợp tốt với các bộ phận liên quan.",
+        "Tổ chức các hoạt động cải thiện trong xưởng.",
+        "Trau dồi kiến thức, nâng cao trình độ của mình thông qua các hoạt động hàng ngày và các khóa đào tạo của HTC",
+        "Phối hợp với CVDV và nhân viên CSKH xử lý khiếu nại khách hàng.",
+        "Phối hợp với CVDV chẩn đoán xe và giải thích cho khách hàng trong những trường hợp cần thiết.",
+        "Thực hiện nghiêm chỉnh các nội quy, quy chế của đại lý."
+      ]
+    },
+    {
+      "code": "KTV",
+      "title": "Kỹ thuật viên",
+      "duties": [
+        "Thực hiện các công việc sửa chữa được giao đảm bảo chất lượng và tiến độ công việc theo yêu cầu.",
+        "Giữ gìn khu vực làm việc sạch sẽ và an toàn.",
+        "Quản lý dụng cụ, trang thiết bị máy móc sạch sẽ, gọn gàng và khoa học.",
+        "Bảo vệ và giữ gìn xe khách hàng trong quá trình làm việc.",
+        "Nghiêm chỉnh chấp hành các quy định an toàn trong khi làm việc.",
+        "Báo cáo kịp thời các vấn đề phát sinh trong quá trình sửa chữa.",
+        "Học tập nâng cao trình độ nghiệp vụ.",
+        "Thực hiện nghiêm chỉnh nội quy, quy chế của công ty."
+      ]
+    },
+    {
+      "code": "CSKH",
+      "title": "Chăm sóc khách hàng",
+      "duties": [
+        "Cập nhật cơ sở dữ liệu của khách hàng theo thông tin trên Lệnh sửa chữa.",
+        "Thực hiện cuộc gọi sau sửa chữa với 3 nội dung: (1) Theo dõi chất lượng sau sửa chữa; (2) Nhắc bảo dưỡng định kỳ tiếp theo; (3) Khảo sát mức độ hài lòng của khách hàng (CSI).",
+        "Gửi thư nhắc bảo dưỡng.",
+        "Thực hiện cuộc gọi tư vấn nhắc bảo dưỡng và khuyến khích khách hàng đặt hẹn.",
+        "Thực hiện tiếp nhận và xử lý khiếu nại từ khách hàng.",
+        "Tổng hợp kết quả và báo cáo."
+      ],
+      "note": null
+    }
+  ],
+  "user_guide": {
+    "steps": [
+      "Chọn tháng ở sheet TỔNG QUAN KPI.",
+      "Vào từng sheet CVDV, QUẢN ĐỐC, KHO hoặc KTV.",
+      "Nhập Kế hoạch (cột D) và Thực tế (cột E).",
+      "% đạt, Điểm KPI, Xếp loại và Tình trạng tự động tính.",
+      "Ghi chú nguyên nhân và hành động khắc phục ở cột K."
+    ],
+    "rating_convention": "<80% Không đạt | 80–94% Cần cải thiện | 95–99% Đạt | ≥100% Vượt.",
+    "reverse_kpi_note": "Các KPI càng thấp càng tốt (khiếu nại, quay lại, vi phạm) cần quy đổi mục tiêu theo quy định nội bộ trước khi chấm chính thức.",
+    "recommendation": "Cập nhật hàng tuần, chốt KPI cuối tháng để quản đốc có thể điều chỉnh sớm."
+  }
+}

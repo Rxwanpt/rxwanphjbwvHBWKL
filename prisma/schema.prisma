@@ -1,0 +1,934 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum RbacRole {
+  ADMIN
+  DIRECTOR
+  HR_ACCOUNTING
+  FOREMAN
+  STAFF
+  TECHNICIAN
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum PeriodStatus {
+  OPEN
+  LOCKED
+}
+
+enum BackupSnapshotType {
+  AUTO_SNAPSHOT
+  MANUAL_EXPORT
+  PRE_RESTORE_AUTO
+}
+
+enum ExamSelectionMode {
+  ALL
+  RANDOM
+}
+
+enum ExamSessionStatus {
+  DRAFT
+  OPEN
+  CLOSED
+}
+
+enum ExamAttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  TIMED_OUT
+}
+
+enum SkillAssessmentStatus {
+  NOT_MET
+  IN_PROGRESS
+  ACHIEVED
+}
+
+enum PracticalRoundStatus {
+  DRAFT
+  IN_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum KpiDirection {
+  HIGHER_IS_BETTER
+  LOWER_IS_BETTER
+}
+
+enum KpiSheetStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+}
+
+enum LaborInputType {
+  CHECKLIST_REPEATABLE
+  SINGLE_CHOICE_MUTUALLY_EXCLUSIVE
+  NUMERIC_DEDUCTION
+}
+
+enum LaborEvalStatus {
+  DRAFT
+  SELF_SUBMITTED
+  MANAGER_REVIEWED
+  HR_APPROVED
+  PUBLISHED
+}
+
+enum LaborActorStage {
+  SELF
+  MANAGER
+}
+
+enum BonusRevenueType {
+  PRIMARY
+  SECONDARY
+}
+
+enum BonusSplitMode {
+  BY_ROLE
+  BY_TECH_LEVEL_AND_HEADCOUNT
+  FUND
+}
+
+enum BonusSheetStatus {
+  DRAFT
+  FINALIZED
+}
+
+enum FundLedgerEntryType {
+  BASE_ALLOCATION_PRIMARY
+  BASE_ALLOCATION_SECONDARY
+  KPI_DEDUCTION_SURPLUS
+  MANUAL_IN
+  EXPENSE_OUT
+}
+
+// ============================================================================
+// 1. SYSTEM, SETTINGS, PERIOD LOCK, AUDIT LOG, BACKUP
+// ============================================================================
+
+model CompanySetting {
+  id                     String   @id @default("default")
+  name                   String
+  department             String
+  address                String
+  website                String
+  phone                  String
+  schemaVersion          String   @default("1.0.0")
+  seedGeneratedDate      String?
+  kpiConfigJson          Json     // max_score_cap_pct, zero_target_lower_is_better_rule, lower_is_better_zero_actual_mode, rating_bands, staff_can_self_draft
+  practicalRubricJson    Json     // max_total_score, rating_scale, level_conversion_bands
+  laborConfigJson        Json     // title, issued_date, base_score, scope, principles, note_items_3_to_10, fine_note, rating_bands, approval_workflow, allow_repeat_deductions
+  bonusConfigJson        Json     // title, pool_rate, secondary_mode, kpi_deduction_mode, labor_grade_rates, tech_split_mode, tech_hard_min_level, tech_level_weights, year_end_carryover, summary_blocks_primary, summary_blocks_secondary, discrepancy_warnings, route_unfilled_to_fund
+  userGuideJson          Json     // steps, rating_convention, reverse_kpi_note, recommendation
+  updatedAt              DateTime @updatedAt
+}
+
+model DataWarning {
+  id             String    @id @default(cuid())
+  code           String    @unique
+  severity       String    // WARNING | INFO | ERROR
+  status         String    // NEEDS_ADMIN_REVIEW | AUTO_DEFAULTED | AUTO_FIXED | EXCLUDED_BY_DESIGN
+  module         String
+  message        String
+  resolvedAt     DateTime?
+  resolvedById   String?
+  resolvedBy     User?     @relation("DataWarningResolver", fields: [resolvedById], references: [id])
+  resolutionNote String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model EvaluationPeriod {
+  id           String       @id @default(cuid())
+  year         Int
+  month        Int
+  status       PeriodStatus @default(OPEN)
+  lockedAt     DateTime?
+  lockedById   String?
+  lockedBy     User?        @relation("PeriodLocker", fields: [lockedById], references: [id])
+  unlockedAt   DateTime?
+  unlockedById String?
+  unlockedBy   User?        @relation("PeriodUnlocker", fields: [unlockedById], references: [id])
+  unlockReason String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@unique([year, month])
+  @@index([status])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id])
+  action     String
+  entityType String
+  entityId   String
+  beforeJson Json?
+  afterJson  Json?
+  reason     String?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([actorId])
+  @@index([createdAt])
+  @@index([action])
+}
+
+model BackupSnapshot {
+  id               String             @id @default(cuid())
+  filename         String
+  schemaVersion    String
+  checksumSha256   String
+  recordCountsJson Json
+  type             BackupSnapshotType
+  payloadJson      Json?
+  note             String?
+  createdById      String?
+  createdAt        DateTime           @default(now())
+
+  @@index([createdAt])
+  @@index([type])
+}
+
+// ============================================================================
+// 2. POSITIONS, USERS & AUTH SESSIONS
+// ============================================================================
+
+model Position {
+  code            String   @id
+  title           String
+  block           String   // QUAN_LY | KY_THUAT | VAN_PHONG
+  defaultRbacRole RbacRole
+  kpiTemplateCode String?
+  sortOrder       Int      @default(0)
+  users           User[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model User {
+  id                 String         @id @default(cuid())
+  employeeCode       String         @unique
+  fullName           String
+  phone              String?        @unique
+  email              String?        @unique
+  passwordHash       String
+  role               RbacRole       @default(STAFF)
+  positionCode       String?
+  position           Position?      @relation(fields: [positionCode], references: [code])
+  block              String?
+  currentLevel       Int?           // 1..5 for TECHNICIAN
+  lastPromotedAt     DateTime?
+  joinedAt           DateTime?
+  status             EmployeeStatus @default(ACTIVE)
+  mustChangePassword Boolean        @default(true)
+  note               String?
+  deletedAt          DateTime?
+  archivedAt         DateTime?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  sessions                  Session[]
+  auditLogs                 AuditLog[]                 @relation("AuditActor")
+  resolvedWarnings          DataWarning[]              @relation("DataWarningResolver")
+  lockedPeriods             EvaluationPeriod[]         @relation("PeriodLocker")
+  unlockedPeriods           EvaluationPeriod[]         @relation("PeriodUnlocker")
+  createdExamSessions       ExamSession[]              @relation("ExamSessionCreator")
+  examParticipations        ExamSessionParticipant[]
+  examAttempts              ExamAttempt[]
+  skillProgress             UserSkillProgress[]        @relation("SkillSubject")
+  assessedSkills            UserSkillProgress[]        @relation("SkillAssessor")
+  practicalRounds           PracticalAssessmentRound[] @relation("PracticalSubject")
+  approvedPracticalRounds   PracticalAssessmentRound[] @relation("PracticalApprover")
+  practicalEvaluations      PracticalEvaluation[]      @relation("PracticalEvaluator")
+  promotions                PromotionHistory[]         @relation("PromotionSubject")
+  approvedPromotions        PromotionHistory[]         @relation("PromotionApprover")
+  kpiSheets                 KpiSheet[]                 @relation("KpiSubject")
+  approvedKpiSheets         KpiSheet[]                 @relation("KpiApprover")
+  laborEvaluations          LaborEvaluation[]          @relation("LaborSubject")
+  reviewedLaborEvaluations  LaborEvaluation[]          @relation("LaborManagerReviewer")
+  hrApprovedLaborEvals      LaborEvaluation[]          @relation("LaborHrApprover")
+  publishedLaborEvaluations LaborEvaluation[]          @relation("LaborPublisher")
+  uploadedEvidences         EvidenceFile[]
+  bonusLines                BonusAllocationLine[]
+  finalizedBonusSheets      BonusSheet[]               @relation("BonusFinalizer")
+  fundLedgerEntries         YearEndFundLedger[]        @relation("FundLedgerCreator")
+  updatedJobDescriptions    JobDescription[]           @relation("JdUpdater")
+  jobDescriptionVersions    JobDescriptionVersion[]    @relation("JdVersionAuthor")
+  jobDescriptionAcks        JobDescriptionAck[]
+
+  @@index([role])
+  @@index([status])
+  @@index([positionCode])
+  @@index([deletedAt])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+  userAgent String?
+  ipAddress String?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ============================================================================
+// 3. MODULE 2: EXAM BANK & ONLINE TESTING
+// ============================================================================
+
+model ExamCategory {
+  code      String         @id
+  name      String
+  sortOrder Int            @default(0)
+  questions ExamQuestion[]
+}
+
+model ExamTemplate {
+  level              Int     @id
+  title              String
+  questionCount      Int
+  durationMinutes    Int
+  passScore          Int
+  shuffleQuestions   Boolean @default(true)
+  shuffleOptions     Boolean @default(true)
+  isConfigFromSource Boolean @default(false)
+  note               String?
+}
+
+model ExamQuestion {
+  id             String              @id @default(cuid())
+  code           String              @unique
+  level          Int
+  sourceNumber   Int?
+  categoryCode   String
+  category       ExamCategory        @relation(fields: [categoryCode], references: [code])
+  sectionTitle   String?
+  question       String
+  optionA        String
+  optionB        String
+  optionC        String
+  optionD        String
+  correctAnswer  String              // A | B | C | D
+  explanation    String?
+  overlapGroup   String?
+  deletedAt      DateTime?
+  archivedAt     DateTime?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  attemptAnswers ExamAttemptAnswer[]
+
+  @@index([level])
+  @@index([categoryCode])
+  @@index([overlapGroup])
+  @@index([deletedAt])
+}
+
+model ExamSession {
+  id                         String                   @id @default(cuid())
+  title                      String
+  level                      Int
+  durationMinutes            Int
+  questionCount              Int
+  selectionMode              ExamSelectionMode        @default(ALL)
+  passScore                  Int                      @default(75)
+  shuffleQuestions           Boolean                  @default(true)
+  shuffleOptions             Boolean                  @default(true)
+  showExplanationAfterSubmit Boolean                  @default(true)
+  trackTabSwitches           Boolean                  @default(true)
+  accessPin                  String?
+  maxAttempts                Int                      @default(1)
+  startsAt                   DateTime?
+  endsAt                     DateTime?
+  status                     ExamSessionStatus        @default(DRAFT)
+  note                       String?
+  sourceFilename             String?
+  customQuestionsJson        Json?                    // Optional QuestionSnapshot[] for file-uploaded exams
+  createdById                String
+  createdBy                  User                     @relation("ExamSessionCreator", fields: [createdById], references: [id])
+  deletedAt                  DateTime?
+  archivedAt                 DateTime?
+  createdAt                  DateTime                 @default(now())
+  updatedAt                  DateTime                 @updatedAt
+
+  participants ExamSessionParticipant[]
+  attempts     ExamAttempt[]
+
+  @@index([level])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model ExamSessionParticipant {
+  id        String      @id @default(cuid())
+  sessionId String
+  session   ExamSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  addedAt   DateTime    @default(now())
+
+  @@unique([sessionId, userId])
+  @@index([userId])
+}
+
+model ExamAttempt {
+  id                    String            @id @default(cuid())
+  sessionId             String
+  session               ExamSession       @relation(fields: [sessionId], references: [id])
+  userId                String
+  user                  User              @relation(fields: [userId], references: [id])
+  attemptNumber         Int
+  status                ExamAttemptStatus @default(IN_PROGRESS)
+  startedAt             DateTime          @default(now())
+  expiresAt             DateTime
+  submittedAt           DateTime?
+  tabSwitchCount        Int               @default(0)
+  score                 Float?
+  correctCount          Int?
+  totalQuestions        Int
+  passed                Boolean?
+  categoryBreakdownJson Json?
+  configSnapshotJson    Json              // title, level, passScore, durationMinutes, showExplanationAfterSubmit, trackTabSwitches
+  deletedAt             DateTime?
+  archivedAt            DateTime?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  answers         ExamAttemptAnswer[]
+  practicalRounds PracticalAssessmentRound[]
+
+  @@unique([sessionId, userId, attemptNumber])
+  @@index([userId])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model ExamAttemptAnswer {
+  id                   String        @id @default(cuid())
+  attemptId            String
+  attempt              ExamAttempt   @relation(fields: [attemptId], references: [id])
+  questionId           String?
+  question             ExamQuestion? @relation(fields: [questionId], references: [id])
+  displayOrder         Int
+  optionOrderJson      Json          // e.g. ["C", "A", "D", "B"]
+  questionSnapshotJson Json          // code, categoryCode, categoryName, sectionTitle, question, options{A..D}, correctAnswer, explanation
+  selectedOption       String?       // original key A | B | C | D
+  isFlagged            Boolean       @default(false)
+  isCorrect            Boolean?
+  answeredAt           DateTime?
+  updatedAt            DateTime      @updatedAt
+
+  @@unique([attemptId, displayOrder])
+  @@index([attemptId])
+}
+
+// ============================================================================
+// 4. MODULE 3: COMPETENCY, SKILLS CHECKLIST, PRACTICAL RUBRIC & PROMOTION
+// ============================================================================
+
+model CompetencyLevel {
+  level           Int    @id
+  title           String
+  experienceRange String
+}
+
+model CompetencyMatrixRow {
+  order               Int    @id
+  criterion           String
+  descriptionsByLevel Json   // { "1": "...", ..., "5": "..." }
+}
+
+model PracticalRubricCriterion {
+  order          Int    @id
+  groupCode      String // I | II | III | IV
+  groupName      String
+  groupWeightPct Int
+  name           String
+  description    String
+  weight         Int
+  maxScore       Int
+}
+
+model SkillItem {
+  id          String              @id @default(cuid())
+  code        String              @unique
+  level       Int
+  order       Int
+  group       String
+  description String
+  needsReview Boolean             @default(false)
+  cleanNote   String?
+  progress    UserSkillProgress[]
+
+  @@unique([level, order])
+  @@index([level])
+}
+
+model UserSkillProgress {
+  id           String                @id @default(cuid())
+  userId       String
+  user         User                  @relation("SkillSubject", fields: [userId], references: [id])
+  skillId      String
+  skill        SkillItem             @relation(fields: [skillId], references: [id])
+  status       SkillAssessmentStatus @default(NOT_MET)
+  assessedById String?
+  assessedBy   User?                 @relation("SkillAssessor", fields: [assessedById], references: [id])
+  assessedAt   DateTime?
+  note         String?
+  updatedAt    DateTime              @updatedAt
+
+  @@unique([userId, skillId])
+  @@index([userId])
+}
+
+model PracticalAssessmentRound {
+  id                    String               @id @default(cuid())
+  title                 String
+  userId                String
+  user                  User                 @relation("PracticalSubject", fields: [userId], references: [id])
+  targetLevel           Int?
+  currentLevelSnapshot  Int?
+  examAttemptId         String?
+  examAttempt           ExamAttempt?         @relation(fields: [examAttemptId], references: [id])
+  theoryScoreSnapshot   Float?
+  theorySnapshotJson    Json?
+  checklistPctSnapshot  Float?
+  checklistSnapshotJson Json?
+  avgPracticalScore     Float?
+  groupScoresJson       Json?                // [{ groupCode, groupName, avgScore, maxScore, pct }]
+  suggestedBandLabel    String?
+  suggestedLevelsJson   Json?
+  approvedLevel         Int?
+  committeeNote         String?
+  status                PracticalRoundStatus @default(DRAFT)
+  approvedById          String?
+  approvedBy            User?                @relation("PracticalApprover", fields: [approvedById], references: [id])
+  approvedAt            DateTime?
+  deletedAt             DateTime?
+  archivedAt            DateTime?
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+
+  evaluations      PracticalEvaluation[]
+  promotionHistory PromotionHistory[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model PracticalEvaluation {
+  id                 String                   @id @default(cuid())
+  roundId            String
+  round              PracticalAssessmentRound @relation(fields: [roundId], references: [id])
+  evaluatorId        String
+  evaluator          User                     @relation("PracticalEvaluator", fields: [evaluatorId], references: [id])
+  totalScore         Float                    @default(0)
+  note               String?
+  scoresSnapshotJson Json                     // [{ order, groupCode, groupName, name, weight, maxScore, rawScore, weightedScore }]
+  submittedAt        DateTime?
+  deletedAt          DateTime?
+  archivedAt         DateTime?
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
+
+  @@unique([roundId, evaluatorId])
+  @@index([roundId])
+}
+
+model PromotionHistory {
+  id            String                    @id @default(cuid())
+  userId        String
+  user          User                      @relation("PromotionSubject", fields: [userId], references: [id])
+  fromLevel     Int?
+  toLevel       Int
+  roundId       String?
+  round         PracticalAssessmentRound? @relation(fields: [roundId], references: [id])
+  effectiveDate DateTime                  @default(now())
+  approvedById  String
+  approvedBy    User                      @relation("PromotionApprover", fields: [approvedById], references: [id])
+  note          String?
+  createdAt     DateTime                  @default(now())
+
+  @@index([userId])
+  @@index([effectiveDate])
+}
+
+// ============================================================================
+// 5. MODULE 4: MONTHLY KPI TRACKING
+// ============================================================================
+
+model KpiTemplate {
+  id           String         @id @default(cuid())
+  code         String         @unique
+  positionName String
+  sourceSheet  String?
+  isActive     Boolean        @default(true)
+  indicators   KpiIndicator[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model KpiIndicator {
+  id         String       @id @default(cuid())
+  templateId String
+  template   KpiTemplate  @relation(fields: [templateId], references: [id])
+  code       String       @unique
+  order      Int
+  group      String
+  name       String
+  unit       String
+  weightPct  Float
+  direction  KpiDirection
+  unitNote   String?
+  isActive   Boolean      @default(true)
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  @@index([templateId, order])
+}
+
+model KpiSheet {
+  id                 String         @id @default(cuid())
+  userId             String
+  user               User           @relation("KpiSubject", fields: [userId], references: [id])
+  periodYear         Int
+  periodMonth        Int
+  templateCode       String
+  templateName       String
+  status             KpiSheetStatus @default(DRAFT)
+  totalScore         Float?
+  ratingCode         String?
+  ratingLabel        String?
+  weightSumPct       Float
+  enteredWeightPct   Float          @default(0)
+  configSnapshotJson Json
+  approvedById       String?
+  approvedBy         User?          @relation("KpiApprover", fields: [approvedById], references: [id])
+  approvedAt         DateTime?
+  note               String?
+  deletedAt          DateTime?
+  archivedAt         DateTime?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  items KpiSheetItem[]
+
+  @@unique([userId, periodYear, periodMonth])
+  @@index([periodYear, periodMonth])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model KpiSheetItem {
+  id             String       @id @default(cuid())
+  sheetId        String
+  sheet          KpiSheet     @relation(fields: [sheetId], references: [id])
+  indicatorCode  String
+  order          Int
+  group          String
+  name           String
+  unit           String
+  weightPct      Float
+  direction      KpiDirection
+  unitNote       String?
+  targetValue    Float?
+  actualValue    Float?
+  achievementPct Float?
+  cappedScorePct Float?
+  ratingCode     String?
+  rootCauseNote  String?
+  actionNote     String?
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([sheetId, indicatorCode])
+  @@index([sheetId, order])
+}
+
+// ============================================================================
+// 6. MODULE 5: LABOR EVALUATION (100-PT DEDUCTION)
+// ============================================================================
+
+model LaborRegulationItem {
+  code        String         @id // DED-01 .. DED-11
+  order       Int            @unique
+  title       String
+  maxPoints   Int
+  inputType   LaborInputType
+  optionsJson Json?          // sub_items or options array
+}
+
+model LaborEvaluation {
+  id                      String          @id @default(cuid())
+  userId                  String
+  user                    User            @relation("LaborSubject", fields: [userId], references: [id])
+  periodYear              Int
+  periodMonth             Int
+  status                  LaborEvalStatus @default(DRAFT)
+  baseScore               Int             @default(100)
+  allowRepeatSnapshot     Boolean         @default(true)
+  ratingBandsSnapshotJson Json
+  selfTotalDeduction      Float           @default(0)
+  selfFinalScore          Float           @default(100)
+  selfRatingCode          String?
+  selfRatingLabel         String?
+  managerTotalDeduction   Float?
+  managerFinalScore       Float?
+  managerRatingCode       String?
+  managerRatingLabel      String?
+  selfSubmittedAt         DateTime?
+  managerReviewedById     String?
+  managerReviewedBy       User?           @relation("LaborManagerReviewer", fields: [managerReviewedById], references: [id])
+  managerReviewedAt       DateTime?
+  managerComment          String?
+  hrApprovedById          String?
+  hrApprovedBy            User?           @relation("LaborHrApprover", fields: [hrApprovedById], references: [id])
+  hrApprovedAt            DateTime?
+  hrComment               String?
+  publishedById           String?
+  publishedBy             User?           @relation("LaborPublisher", fields: [publishedById], references: [id])
+  publishedAt             DateTime?
+  returnedReason          String?
+  returnedById            String?
+  returnedAt              DateTime?
+  deletedAt               DateTime?
+  archivedAt              DateTime?
+  createdAt               DateTime        @default(now())
+  updatedAt               DateTime        @updatedAt
+
+  entries LaborEvaluationEntry[]
+
+  @@unique([userId, periodYear, periodMonth])
+  @@index([periodYear, periodMonth])
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model LaborEvaluationEntry {
+  id                  String          @id @default(cuid())
+  evaluationId        String
+  evaluation          LaborEvaluation @relation(fields: [evaluationId], references: [id])
+  itemCode            String
+  subItemCode         String?
+  itemTitleSnapshot   String
+  subItemDescSnapshot String?
+  inputTypeSnapshot   LaborInputType
+  maxPointsSnapshot   Int
+  actorStage          LaborActorStage
+  deductionPoints     Float
+  occurredAt          DateTime?
+  reason              String?
+  evidenceFileId      String?         @unique
+  evidenceFile        EvidenceFile?   @relation(fields: [evidenceFileId], references: [id])
+  deletedAt           DateTime?
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  @@index([evaluationId, actorStage])
+  @@index([itemCode])
+}
+
+model EvidenceFile {
+  id           String                @id @default(cuid())
+  filename     String
+  mimeType     String
+  sizeBytes    Int
+  data         Bytes
+  uploadedById String
+  uploadedBy   User                  @relation(fields: [uploadedById], references: [id])
+  createdAt    DateTime              @default(now())
+  entry        LaborEvaluationEntry?
+}
+
+// ============================================================================
+// 7. MODULE 6: MONTHLY EXCESS-REVENUE BONUS & YEAR-END FUND
+// ============================================================================
+
+model BonusAllocationRule {
+  id           String           @id @default(cuid())
+  revenueType  BonusRevenueType
+  code         String
+  block        String
+  label        String
+  rate         Float            // 0..1
+  splitMode    BonusSplitMode
+  positionCode String?
+  sourceLabel  String?
+  sortOrder    Int              @default(0)
+  isActive     Boolean          @default(true)
+  updatedAt    DateTime         @updatedAt
+
+  @@unique([revenueType, code])
+  @@index([revenueType, sortOrder])
+}
+
+model BonusSheet {
+  id                 String           @id @default(cuid())
+  periodYear         Int
+  periodMonth        Int
+  status             BonusSheetStatus @default(DRAFT)
+  targetRevenue      Decimal
+  actualTotalRevenue Decimal
+  secondaryRevenue   Decimal
+  excessRevenue      Decimal
+  secondaryExcess    Decimal
+  primaryExcess      Decimal
+  poolRate           Float            @default(0.15)
+  totalPool          Decimal
+  primaryPool        Decimal
+  secondaryPool      Decimal
+  kpiSurplusToFund   Decimal @default(0)
+  unfilledToFund     Decimal @default(0)
+  totalDistributed   Decimal @default(0)
+  configSnapshotJson Json
+  note               String?
+  finalizedById      String?
+  finalizedBy        User?            @relation("BonusFinalizer", fields: [finalizedById], references: [id])
+  finalizedAt        DateTime?
+  deletedAt          DateTime?
+  archivedAt         DateTime?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  lines         BonusAllocationLine[]
+  ledgerEntries YearEndFundLedger[]
+
+  @@unique([periodYear, periodMonth])
+  @@index([deletedAt])
+}
+
+model BonusAllocationLine {
+  id                   String           @id @default(cuid())
+  sheetId              String
+  sheet                BonusSheet       @relation(fields: [sheetId], references: [id])
+  revenueType          BonusRevenueType
+  ruleCode             String
+  lineKey              String           // userId or "FUND" or "UNFILLED"
+  label                String
+  block                String
+  splitMode            BonusSplitMode
+  userId               String?
+  user                 User?            @relation(fields: [userId], references: [id])
+  employeeNameSnapshot String?
+  positionSnapshot     String?
+  techLevelSnapshot    Int?
+  rate                 Float
+  headcountInGroup     Int              @default(0)
+  shareWeight          Float            @default(1)
+  maxBonus             Decimal
+  kpiScoreSnapshot     Float?
+  laborGradeSnapshot   String?
+  kpiFactor            Float            @default(1)
+  afterKpiBonus        Decimal
+  kpiDeductionSurplus  Decimal @default(0)
+  manualAdjustment     Decimal @default(0)
+  adjustmentReason     String?
+  finalBonus           Decimal
+  sortOrder            Int              @default(0)
+  deletedAt            DateTime?
+  updatedAt            DateTime         @updatedAt
+
+  @@unique([sheetId, revenueType, ruleCode, lineKey])
+  @@index([sheetId, sortOrder])
+}
+
+model YearEndFundLedger {
+  id           String              @id @default(cuid())
+  periodYear   Int
+  periodMonth  Int?
+  entryType    FundLedgerEntryType
+  bonusSheetId String?
+  bonusSheet   BonusSheet?         @relation(fields: [bonusSheetId], references: [id])
+  amount       Decimal
+  description  String
+  createdById  String
+  createdBy    User                @relation("FundLedgerCreator", fields: [createdById], references: [id])
+  deletedAt    DateTime?
+  archivedAt   DateTime?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  @@unique([bonusSheetId, entryType])
+  @@index([periodYear, periodMonth])
+  @@index([deletedAt])
+}
+
+// ============================================================================
+// 8. MODULE 7: JOB DESCRIPTIONS
+// ============================================================================
+
+model JobDescription {
+  id               String                  @id @default(cuid())
+  code             String                  @unique
+  title            String
+  version          Int                     @default(1)
+  dutiesJson       Json                    // string[]
+  processStepsJson Json?                   // { title, steps: [{ step, title, description }] }
+  note             String?
+  updatedById      String?
+  updatedBy        User?                   @relation("JdUpdater", fields: [updatedById], references: [id])
+  deletedAt        DateTime?
+  archivedAt       DateTime?
+  createdAt        DateTime                @default(now())
+  updatedAt        DateTime                @updatedAt
+
+  versions JobDescriptionVersion[]
+  acks     JobDescriptionAck[]
+
+  @@index([deletedAt])
+}
+
+model JobDescriptionVersion {
+  id               String         @id @default(cuid())
+  jobDescriptionId String
+  jobDescription   JobDescription @relation(fields: [jobDescriptionId], references: [id])
+  version          Int
+  title            String
+  dutiesJson       Json
+  processStepsJson Json?
+  note             String?
+  changedById      String?
+  changedBy        User?          @relation("JdVersionAuthor", fields: [changedById], references: [id])
+  changeReason     String?
+  createdAt        DateTime       @default(now())
+
+  @@unique([jobDescriptionId, version])
+}
+
+model JobDescriptionAck {
+  id               String         @id @default(cuid())
+  jobDescriptionId String
+  jobDescription   JobDescription @relation(fields: [jobDescriptionId], references: [id])
+  version          Int
+  userId           String
+  user             User           @relation(fields: [userId], references: [id])
+  acknowledgedAt   DateTime       @default(now())
+
+  @@unique([jobDescriptionId, version, userId])
+  @@index([userId])
+}
